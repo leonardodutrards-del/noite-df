@@ -8,22 +8,22 @@ vi.mock('@/lib/supabase-admin', () => ({
 
 afterEach(() => vi.useRealTimers());
 
-describe('Agenda diária 28/11/2026', () => {
-  it('registra 39 eventos publicáveis e dois eventos pendentes de revisão', () => {
-    expect(confirmedEventsNovember20).toHaveLength(41);
-    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(41);
+describe('Agenda diária 29/11/2026', () => {
+  it('registra 41 eventos publicáveis e três eventos pendentes de revisão', () => {
+    expect(confirmedEventsNovember20).toHaveLength(44);
+    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(44);
 
     const publishedEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'published');
     const pendingEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'pending_review');
-    expect(publishedEvents).toHaveLength(39);
-    expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27']);
+    expect(publishedEvents).toHaveLength(41);
+    expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27', 'vintage-culture-brasilia-2026-12-11']);
 
     for (const event of publishedEvents) {
       expect(event.startsAt).toBeTruthy();
-      expect(event.endsAt).toBeTruthy();
-      expect(event.expiresAt).toBe(event.endsAt);
+      expect(event.expiresAt).toBeTruthy();
+      if (event.endsAt) expect(event.expiresAt).toBe(event.endsAt);
       expect(event.source?.kind).toBe('official');
-      expect(['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-28']).toContain(event.source?.verifiedAt);
+      expect(['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-28', '2026-11-29']).toContain(event.source?.verifiedAt);
       expect(event.source?.url).toMatch(/^https:\/\//);
       expect(event.publicationStatus).toBe('published');
     }
@@ -236,7 +236,7 @@ describe('Agenda diária 28/11/2026', () => {
     expect(reveillonVbq?.place).toBe('Villa Butiquim — Samambaia Sul');
     expect(reveillonVbq?.description).toContain('Luiz Marcelo e Matheus');
     expect(reveillonVbq?.source?.url).toContain('3660940');
-    expect(reveillonVbq?.source?.verifiedAt).toBe('2026-11-25');
+    expect(reveillonVbq?.source?.verifiedAt).toBe('2026-11-29');
     
     const biuAdega = agenda.find((event) => event.id === 'biu-do-piseiro-adega-dos-amigos-2026-11-28');
     expect(biuAdega?.startsAt).toBe('2026-11-28T20:00:00-03:00');
@@ -320,6 +320,29 @@ describe('Agenda diária 28/11/2026', () => {
     expect(farra?.place).toBe('Contexto Bar e Restaurante');
     expect(farra?.source?.url).toContain('3667524');
     expect(farra?.source?.verifiedAt).toBe('2026-11-28');
+
+    const reveillonOscarito = agenda.find((event) => event.id === 'reveillon-oscarito-2027-2026-12-31');
+    expect(reveillonOscarito?.startsAt).toBe('2026-12-31T21:00:00-03:00');
+    expect(reveillonOscarito?.endsAt).toBe('2027-01-01T06:00:00-03:00');
+    expect(reveillonOscarito?.place).toBe('Oscarito Brasília');
+    expect(reveillonOscarito?.region).toBe('SIG');
+    expect(reveillonOscarito?.admissionNote).toContain('1 kg');
+    expect(reveillonOscarito?.source?.url).toContain('3650446');
+    expect(reveillonOscarito?.source?.verifiedAt).toBe('2026-11-29');
+
+    const finalCopa = agenda.find((event) => event.id === 'final-copa-do-brasil-2026-mane-garrincha-2026-12-06');
+    expect(finalCopa?.startsAt).toBe('2026-12-06T16:00:00-03:00');
+    expect(finalCopa?.endsAt).toBeUndefined();
+    expect(finalCopa?.expiresAt).toBe('2026-12-07T00:00:00-03:00');
+    expect(finalCopa?.place).toBe('Arena Mané Garrincha');
+    expect(finalCopa?.region).toBe('Plano Piloto');
+    expect(finalCopa?.source?.url).toContain('cbf.com.br');
+    expect(finalCopa?.source?.verifiedAt).toBe('2026-11-29');
+
+    const vintagePending = confirmedEventsNovember20.find((event) => event.id === 'vintage-culture-brasilia-2026-12-11');
+    expect(vintagePending?.publicationStatus).toBe('pending_review');
+    expect(vintagePending?.startsAt).toBeUndefined();
+    expect(agenda.some((event) => event.id === 'vintage-culture-brasilia-2026-12-11')).toBe(false);
 
   });
 });
