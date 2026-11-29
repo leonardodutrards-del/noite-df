@@ -10,12 +10,12 @@ afterEach(() => vi.useRealTimers());
 
 describe('Agenda diária 29/11/2026', () => {
   it('registra 41 eventos publicáveis e três eventos pendentes de revisão', () => {
-    expect(confirmedEventsNovember20).toHaveLength(44);
+    expect(confirmedEventsNovember20).toHaveLength(48);
     expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(44);
 
     const publishedEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'published');
     const pendingEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'pending_review');
-    expect(publishedEvents).toHaveLength(41);
+    expect(publishedEvents).toHaveLength(45);
     expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27', 'vintage-culture-brasilia-2026-12-11']);
 
     for (const event of publishedEvents) {
@@ -338,6 +338,35 @@ describe('Agenda diária 29/11/2026', () => {
     expect(finalCopa?.region).toBe('Plano Piloto');
     expect(finalCopa?.source?.url).toContain('cbf.com.br');
     expect(finalCopa?.source?.verifiedAt).toBe('2026-11-29');
+
+
+    const surra02 = agenda.find((event) => event.id === 'surra-de-modao-contexto-2026-12-02');
+    expect(surra02?.startsAt).toBe('2026-12-02T18:00:00-03:00');
+    expect(surra02?.endsAt).toBe('2026-12-03T02:00:00-03:00');
+    expect(surra02?.place).toBe('Contexto Bar e Restaurante');
+    expect(surra02?.description).toContain('Juliana Fer');
+    expect(surra02?.source?.url).toContain('3665912');
+
+    const molhadera06 = agenda.find((event) => event.id === 'molhadera-complexo-2026-12-06');
+    expect(molhadera06?.startsAt).toBe('2026-12-06T20:00:00-03:00');
+    expect(molhadera06?.endsAt).toBe('2026-12-07T04:00:00-03:00');
+    expect(molhadera06?.place).toBe('Complexo Fora do Eixo');
+    expect(molhadera06?.description).toContain('Sanchez');
+    expect(molhadera06?.source?.url).toContain('3668409');
+
+    const feijoada12 = agenda.find((event) => event.id === 'feijoada-amor-de-aluguel-contexto-2026-12-12');
+    expect(feijoada12?.startsAt).toBe('2026-12-12T11:00:00-03:00');
+    expect(feijoada12?.endsAt).toBe('2026-12-13T04:00:00-03:00');
+    expect(feijoada12?.place).toBe('Contexto Bar e Restaurante');
+    expect(feijoada12?.description).toContain('brinquedoteca');
+    expect(feijoada12?.source?.url).toContain('3667168');
+
+    const sabadoMagico26 = agenda.find((event) => event.id === 'sabado-magico-contexto-2026-12-26');
+    expect(sabadoMagico26?.startsAt).toBe('2026-12-26T11:00:00-03:00');
+    expect(sabadoMagico26?.endsAt).toBe('2026-12-27T04:00:00-03:00');
+    expect(sabadoMagico26?.place).toBe('Contexto Bar e Restaurante');
+    expect(sabadoMagico26?.description).toContain('BenzaDeus');
+    expect(sabadoMagico26?.source?.url).toContain('3667204');
 
     const vintagePending = confirmedEventsNovember20.find((event) => event.id === 'vintage-culture-brasilia-2026-12-11');
     expect(vintagePending?.publicationStatus).toBe('pending_review');

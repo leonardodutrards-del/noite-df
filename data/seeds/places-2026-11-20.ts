@@ -601,4 +601,42 @@ export const additionalPlacesNovember20: Establishment[] = [
     publicRatingSummary: { sourceCount: 0, calculatedAt: '2026-11-29' },
   },
 
+
+  {
+    id: 'escola-da-costela-park-way',
+    name: 'Escola da Costela Park Way',
+    region: 'Park Way',
+    type: 'Restaurante',
+    description: 'Churrascaria e restaurante de carnes na brasa, com costela, brisket e serviço self-service; a listagem pública também identifica o espaço como local para eventos.',
+    address: 'SMPW Trecho 3, Quadra 5 — Park Way, Brasília, DF, 71735-501.',
+    vibe: ['churrasco', 'gastronomia', 'self-service'],
+    music: [],
+    audience: ['famílias', 'grupos'],
+    businessContact: {
+      phone: '(61) 99510-8167',
+      sourceUrl: 'https://escola-da-costela-park-way.localoria.com/',
+      checkedAt: '2026-11-29',
+    },
+    operatingHours: {
+      text: 'Sexta a domingo, 11h–16h.',
+      sourceUrl: 'https://escola-da-costela-park-way.localoria.com/',
+      checkedAt: '2026-11-29',
+    },
+    mapsQuery: 'Escola da Costela Park Way, SMPW Trecho 3 Quadra 5, Park Way, Brasília, DF, Brasil',
+    source: {
+      kind: 'external',
+      label: 'Localoria — ficha pública do estabelecimento; Google Business/Maps corrobora nome, endereço, telefone e categorias.',
+      url: 'https://escola-da-costela-park-way.localoria.com/',
+      verifiedAt: '2026-11-29',
+    },
+    verified: false,
+    publicationStatus: 'draft',
+    ownerManaged: false,
+    crowdStatus: 'a confirmar',
+    weeklySchedule: [],
+    lastUpdated: '2026-11-29',
+    publicRatings: [],
+    publicRatingSummary: { sourceCount: 0, calculatedAt: '2026-11-29' },
+  },
+
 ];
