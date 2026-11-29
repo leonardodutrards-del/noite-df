@@ -48,6 +48,19 @@ const symplaSource28 = (url: string) => ({
   verifiedAt: '2026-11-28',
 });
 
+const officialSource29 = (url: string, label: string) => ({
+  kind: 'official' as const,
+  label,
+  url,
+  verifiedAt: '2026-11-29',
+});
+
+const symplaSource29 = (url: string) =>
+  officialSource29(url, 'Sympla — página oficial do evento');
+
+const cbfSource29 = (url: string) =>
+  officialSource29(url, 'CBF — notícia e tabela oficial da competição');
+
 const shotgunSource28 = (url: string) => ({
   kind: 'official' as const,
   label: 'Shotgun — página oficial de ingresso/organizador',
@@ -534,7 +547,7 @@ export const confirmedEventsNovember20: EventItem[] = [
     admissionNote: 'Pista por ordem de chegada; área VIP por reserva via WhatsApp. Open food incluído; bebidas não incluídas.',
     sourceStatus: 'manual',
     publicationStatus: 'published',
-    source: symplaSource25('https://www.sympla.com.br/evento/reveillon-vbq-2027/3660940'),
+    source: symplaSource29('https://www.sympla.com.br/evento/reveillon-vbq-2027/3660940'),
   },
 
 
@@ -741,6 +754,52 @@ export const confirmedEventsNovember20: EventItem[] = [
     sourceStatus: 'manual',
     publicationStatus: 'published',
     source: symplaSource28('https://www.sympla.com.br/evento/farra-com-guterres-29-11-varanda-contexto-bar/3667524'),
+  },
+
+
+  {
+    id: 'reveillon-oscarito-2027-2026-12-31',
+    title: 'RÉVEILLON OSCARITO 2027',
+    place: 'Oscarito Brasília',
+    region: 'SIG',
+    dateLabel: 'Quinta-feira, 31/12/2026 · 21h–06h (01/01/2027)',
+    category: 'Réveillon / Sertanejo / Pagode / Brasilidades / Funk / Pop Rock',
+    description: 'Virada com open bar premium importado, café da manhã das 04h às 06h, bandas ao vivo e DJs. A organização informa que as atrações serão anunciadas; a divulgação cita sertanejo, pagode, brasilidades, funk, pop rock e pop.',
+    startsAt: '2026-12-31T21:00:00-03:00',
+    endsAt: '2027-01-01T06:00:00-03:00',
+    expiresAt: '2027-01-01T06:00:00-03:00',
+    admissionNote: 'Meia solidária mediante doação de 1 kg de alimento ou voucher de R$ 10 na portaria; estacionamento privativo cobrado à parte; evento 18+.',
+    sourceStatus: 'manual',
+    publicationStatus: 'published',
+    source: symplaSource29('https://www.sympla.com.br/evento/lgc/3650446'),
+  },
+  {
+    id: 'final-copa-do-brasil-2026-mane-garrincha-2026-12-06',
+    title: 'Final da Copa do Brasil 2026 — Grêmio x Palmeiras',
+    place: 'Arena Mané Garrincha',
+    region: 'Plano Piloto',
+    dateLabel: 'Domingo, 06/12/2026 · 16h (horário de Brasília; encerramento não informado)',
+    category: 'Esporte / Futebol',
+    description: 'Decisão em jogo único da Copa do Brasil 2026 entre Grêmio e Palmeiras. A CBF confirma a Arena Mané Garrincha, em Brasília, no domingo 06/12, às 16h.',
+    startsAt: '2026-12-06T16:00:00-03:00',
+    expiresAt: '2026-12-07T00:00:00-03:00',
+    admissionNote: 'A CBF informa venda de ingressos pela Bilheteria Digital e exigência de reconhecimento facial; preços não detalhados no comunicado. O horário de encerramento da partida não foi informado.',
+    sourceStatus: 'manual',
+    publicationStatus: 'published',
+    source: cbfSource29('https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil-masculino/a/gremio-e-palmeiras-decidem-copa-do-brasil-2026-no-dia-6-de-dezembro-as-16-h'),
+  },
+  {
+    id: 'vintage-culture-brasilia-2026-12-11',
+    title: 'Vintage Culture — Brasília',
+    place: 'Brasília — local a confirmar',
+    region: 'Brasília',
+    dateLabel: 'Sexta-feira, 11/12/2026 · horário e local pendentes de confirmação oficial',
+    category: 'Música eletrônica',
+    description: 'O site oficial do evento confirma 11/12/2026 em Brasília e aponta a ticketeira Meu Bilhete. Fontes secundárias citam o Estádio Mané Garrincha, mas divergem sobre o início (21h ou 22h); não associar ao estádio nem publicar até confirmação oficial de local e horário.',
+    admissionNote: 'Página oficial de ingresso: https://www.meubilhete.com.br/vintage-culture-brasilia. Horário e local não aparecem no conteúdo oficial recuperado.',
+    sourceStatus: 'manual',
+    publicationStatus: 'pending_review',
+    source: officialSource29('https://www.vintageculturebrasilia.com.br/', 'Site oficial Vintage Culture Brasília — confirma a data, mas não detalha horário/local'),
   },
 
 ];
