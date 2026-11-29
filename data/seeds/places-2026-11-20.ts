@@ -568,4 +568,37 @@ export const additionalPlacesNovember20: Establishment[] = [
     publicRatingSummary: { sourceCount: 0, calculatedAt: '2026-11-28' },
   },
 
+
+  {
+    id: 'churrasquinho-do-barbosinha-gama',
+    name: 'Churrasquinho do Barbosinha',
+    region: 'Gama',
+    type: 'Restaurante',
+    description: 'Churrasquinho e restaurante de espetos em Ponte Alta Norte, com cardápio digital e contato público; endereço corroborado pelo Linktree do perfil e por diretórios empresariais.',
+    address: 'Setor Leste, Quadra 45, Lote 62 — Ponte Alta Norte (Gama), Brasília/DF, 72440-450.',
+    vibe: ['churrasco', 'espetos', 'gastronomia'],
+    music: [],
+    audience: [],
+    businessContact: {
+      phone: '(61) 3484-1581',
+      sourceUrl: 'https://vemparared.com.br/distrito/empresa/626/',
+      checkedAt: '2026-11-29',
+    },
+    mapsQuery: 'Churrasquinho do Barbosinha, Setor Leste Quadra 45 Lote 62, Ponte Alta Norte, Gama, Brasília, DF',
+    source: {
+      kind: 'official',
+      label: 'Linktree do perfil @churrasquinhodobarbosinha — localização, WhatsApp e cardápio digital',
+      url: 'https://linktr.ee/churrasquinhodobarbosinha',
+      verifiedAt: '2026-11-29',
+    },
+    verified: false,
+    publicationStatus: 'draft',
+    ownerManaged: false,
+    crowdStatus: 'a confirmar',
+    weeklySchedule: [],
+    lastUpdated: '2026-11-29',
+    publicRatings: [],
+    publicRatingSummary: { sourceCount: 0, calculatedAt: '2026-11-29' },
+  },
+
 ];
