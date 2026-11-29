@@ -9,9 +9,9 @@ vi.mock('@/lib/supabase-admin', () => ({
 afterEach(() => vi.useRealTimers());
 
 describe('Agenda diária 29/11/2026', () => {
-  it('registra 41 eventos publicáveis e três eventos pendentes de revisão', () => {
+  it('registra 45 eventos publicáveis e três eventos pendentes de revisão', () => {
     expect(confirmedEventsNovember20).toHaveLength(48);
-    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(44);
+    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(48);
 
     const publishedEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'published');
     const pendingEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'pending_review');
