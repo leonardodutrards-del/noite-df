@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { places } from '@/data/places';
 import { additionalPlacesNovember20 } from '@/data/seeds/places-2026-11-20';
 
-describe('Candidatos de estabelecimentos 28/11/2026', () => {
-  it('mantém os dezoito candidatos como rascunho até revisão', () => {
-    expect(additionalPlacesNovember20).toHaveLength(18);
+describe('Candidatos de estabelecimentos 29/11/2026', () => {
+  it('mantém os dezenove candidatos como rascunho até revisão', () => {
+    expect(additionalPlacesNovember20).toHaveLength(19);
     expect(additionalPlacesNovember20.map((place) => place.id)).toEqual([
       'london-music-bar-asa-sul',
       'london-music-bar-aguas-claras',
@@ -24,8 +24,14 @@ describe('Candidatos de estabelecimentos 28/11/2026', () => {
       'biroska-restaurante-choperia-planaltina-go',
       'bico-de-brasa-planaltina-go',
       'la-casa-pizzaria-planaltina-go',
+      'churrasquinho-do-barbosinha-gama',
     ]);
     expect(additionalPlacesNovember20.every((place) => place.publicationStatus === 'draft')).toBe(true);
-    expect(places.some((place) => ['london-music-bar-asa-sul', 'london-music-bar-aguas-claras', 'new-mercadito-bar-e-restaurante', 'minas-brasilia-tenis-clube', 'cais-do-lago', 'capsula-bar', 'a-casa-de-jorge-saan', 'anexo-bz', 'club-gastrobar-valparaiso', 'new-khoder-lounge-bar', 'abencoado-bar-asa-norte', 'saguari-gastro-house-samambaia', 'refugio-cozinha-e-bar-samambaia', 'externa-club-asa-sul', 'parada-eixo-cozinha-e-bar', 'biroska-restaurante-choperia-planaltina-go', 'bico-de-brasa-planaltina-go', 'la-casa-pizzaria-planaltina-go'].includes(place.id))).toBe(false);
+    const barbosinha = additionalPlacesNovember20.find((place) => place.id === 'churrasquinho-do-barbosinha-gama');
+    expect(barbosinha?.region).toBe('Gama');
+    expect(barbosinha?.address).toContain('Quadra 45, Lote 62');
+    expect(barbosinha?.source?.url).toBe('https://linktr.ee/churrasquinhodobarbosinha');
+    expect(barbosinha?.businessContact?.phone).toBe('(61) 3484-1581');
+    expect(places.some((place) => ['london-music-bar-asa-sul', 'london-music-bar-aguas-claras', 'new-mercadito-bar-e-restaurante', 'minas-brasilia-tenis-clube', 'cais-do-lago', 'capsula-bar', 'a-casa-de-jorge-saan', 'anexo-bz', 'club-gastrobar-valparaiso', 'new-khoder-lounge-bar', 'abencoado-bar-asa-norte', 'saguari-gastro-house-samambaia', 'refugio-cozinha-e-bar-samambaia', 'externa-club-asa-sul', 'parada-eixo-cozinha-e-bar', 'biroska-restaurante-choperia-planaltina-go', 'bico-de-brasa-planaltina-go', 'la-casa-pizzaria-planaltina-go', 'churrasquinho-do-barbosinha-gama'].includes(place.id))).toBe(false);
   });
 });
