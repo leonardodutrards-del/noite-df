@@ -639,4 +639,32 @@ export const additionalPlacesNovember20: Establishment[] = [
     publicRatingSummary: { sourceCount: 0, calculatedAt: '2026-11-29' },
   },
 
+  {
+    id: 'dom-muster-cozinha-e-bar-samambaia',
+    name: 'Dom Muster Cozinha e Bar',
+    region: 'Samambaia',
+    type: 'Bar',
+    description: 'Bar e cozinha em Samambaia; o Linktree oficial apresenta cardápio, reservas e links de eventos e identifica o endereço QS 106, loja 01.',
+    address: 'QS 106, Loja 01 — Samambaia, Brasília/DF.',
+    vibe: ['gastronomia'],
+    music: [],
+    audience: [],
+    agendaUrl: 'https://linktr.ee/dommusterbar',
+    mapsQuery: 'Dom Muster Cozinha e Bar, QS 106 Loja 01, Samambaia, Brasília, DF',
+    source: {
+      kind: 'official',
+      label: 'Linktree oficial — endereço, cardápio, reservas e links de eventos',
+      url: 'https://linktr.ee/dommusterbar',
+      verifiedAt: '2026-11-30',
+    },
+    verified: false,
+    publicationStatus: 'draft',
+    ownerManaged: false,
+    crowdStatus: 'a confirmar',
+    weeklySchedule: [],
+    lastUpdated: '2026-11-30',
+    publicRatings: [],
+    publicRatingSummary: { sourceCount: 0, calculatedAt: '2026-11-30' },
+  },
+
 ];

@@ -58,6 +58,13 @@ const officialSource29 = (url: string, label: string) => ({
 const symplaSource29 = (url: string) =>
   officialSource29(url, 'Sympla — página oficial do evento');
 
+const symplaSource30 = (url: string) => ({
+  kind: 'official' as const,
+  label: 'Sympla — página oficial do evento',
+  url,
+  verifiedAt: '2026-11-30',
+});
+
 const cbfSource29 = (url: string) =>
   officialSource29(url, 'CBF — notícia e tabela oficial da competição');
 
@@ -238,7 +245,7 @@ export const confirmedEventsNovember20: EventItem[] = [
     admissionNote: 'Preço e lotes não aparecem no texto acessível da Sympla; consultar a página oficial.',
     sourceStatus: 'manual',
     publicationStatus: 'published',
-    source: symplaSource21('https://www.sympla.com.br/evento/temporium-2o-edicao-o-tempo-passa-a-musica-continua/3652189'),
+    source: symplaSource30('https://www.sympla.com.br/evento/temporium-2o-edicao-o-tempo-passa-a-musica-continua/3652189'),
   },
 
   {
