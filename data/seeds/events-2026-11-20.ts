@@ -65,6 +65,13 @@ const symplaSource30 = (url: string) => ({
   verifiedAt: '2026-11-30',
 });
 
+const symplaSource01 = (url: string) => ({
+  kind: 'official' as const,
+  label: 'Sympla — página oficial do evento',
+  url,
+  verifiedAt: '2026-12-01',
+});
+
 const cbfSource29 = (url: string) =>
   officialSource29(url, 'CBF — notícia e tabela oficial da competição');
 
@@ -875,4 +882,53 @@ export const confirmedEventsNovember20: EventItem[] = [
     source: symplaSource29('https://www.sympla.com.br/evento/sabado-magico-26-12-varanda-contexto-bar/3667204'),
   },
 
+
+  {
+    id: 'deu-mo-bailao-contexto-2026-12-04',
+    title: 'Deu Mó Bailão | 04.12 | Varanda do Contexto',
+    place: 'Contexto Bar e Restaurante',
+    region: 'Setor de Clubes Sul',
+    dateLabel: 'Sexta-feira, 04/12/2026 · 18h–04h (05/12)',
+    category: 'Funk / Pagode / DJs',
+    description: 'Edição especial com MC Rick no funk, DJs residentes e a banda Tá Na Medida no pagode, na Varanda do Contexto.',
+    startsAt: '2026-12-04T18:00:00-03:00',
+    endsAt: '2026-12-05T04:00:00-03:00',
+    expiresAt: '2026-12-05T04:00:00-03:00',
+    admissionNote: 'A página oficial informa evento 18+ e couvert artístico obrigatório para ingressos VIP; os valores de ingresso não aparecem no conteúdo acessível.',
+    sourceStatus: 'manual',
+    publicationStatus: 'published',
+    source: symplaSource01('https://www.sympla.com.br/evento/deu-mo-bailao-04-12-varanda-do-contexto/3660369'),
+  },
+  {
+    id: 'surra-de-modao-samambar-2026-12-04',
+    title: 'Surra de Modão no SamamBar — Sextou',
+    place: 'SamamBar',
+    region: 'Samambaia',
+    dateLabel: 'Sexta-feira, 04/12/2026 · 18h–03h (05/12)',
+    category: 'Sertanejo / Modão',
+    description: 'Sexta de sertanejo no SamamBar com Surra de Modão e promoções de happy hour; a página oficial orienta chegar cedo para evitar filas.',
+    startsAt: '2026-12-04T18:00:00-03:00',
+    endsAt: '2026-12-05T03:00:00-03:00',
+    expiresAt: '2026-12-05T03:00:00-03:00',
+    admissionNote: 'A página oficial da Sympla não detalha os valores de ingresso; produtor indicado: @erickalvesproducoes.',
+    sourceStatus: 'manual',
+    publicationStatus: 'published',
+    source: symplaSource01('https://www.sympla.com.br/evento/surra-de-modao-no-samambar-sextou/3668573'),
+  },
+  {
+    id: 'sabado-magico-contexto-2026-12-05',
+    title: 'Sábado Mágico | 05.12 | Varanda Contexto Bar',
+    place: 'Contexto Bar e Restaurante',
+    region: 'Setor de Clubes Sul',
+    dateLabel: 'Sábado, 05/12/2026 · 11h–04h (06/12)',
+    category: 'Samba / Pagode / Funk / Gastronomia',
+    description: 'A página oficial da Sympla anuncia feijoada, happy hour, Amor de Aluguel, BenzaDeus, Nossa Galera e DJs. Uma listagem secundária também divulga FeijoADA com Amor de Aluguel no mesmo horário e local; manter em revisão até esclarecer se são anúncios distintos ou duplicação.',
+    startsAt: '2026-12-05T11:00:00-03:00',
+    endsAt: '2026-12-06T04:00:00-03:00',
+    expiresAt: '2026-12-06T04:00:00-03:00',
+    admissionNote: 'A página oficial informa couvert artístico obrigatório para ingressos VIP; valores não aparecem no conteúdo acessível. Revisão por possível sobreposição com anúncio secundário de FeijoADA.',
+    sourceStatus: 'manual',
+    publicationStatus: 'pending_review',
+    source: symplaSource01('https://www.sympla.com.br/evento/sabado-magico-05-12-varanda-contexto-bar/3667184'),
+  },
 ];

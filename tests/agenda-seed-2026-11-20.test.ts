@@ -8,22 +8,22 @@ vi.mock('@/lib/supabase-admin', () => ({
 
 afterEach(() => vi.useRealTimers());
 
-describe('Agenda diária 29/11/2026', () => {
+describe('Agenda diária 01/12/2026', () => {
   it('registra 45 eventos publicáveis e três eventos pendentes de revisão', () => {
-    expect(confirmedEventsNovember20).toHaveLength(48);
-    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(48);
+    expect(confirmedEventsNovember20).toHaveLength(51);
+    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(51);
 
     const publishedEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'published');
     const pendingEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'pending_review');
-    expect(publishedEvents).toHaveLength(45);
-    expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27', 'vintage-culture-brasilia-2026-12-11']);
+    expect(publishedEvents).toHaveLength(47);
+    expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27', 'vintage-culture-brasilia-2026-12-11', 'sabado-magico-contexto-2026-12-05']);
 
     for (const event of publishedEvents) {
       expect(event.startsAt).toBeTruthy();
       expect(event.expiresAt).toBeTruthy();
       if (event.endsAt) expect(event.expiresAt).toBe(event.endsAt);
       expect(event.source?.kind).toBe('official');
-      expect(['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-28', '2026-11-29', '2026-11-30']).toContain(event.source?.verifiedAt);
+      expect(['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01']).toContain(event.source?.verifiedAt);
       expect(event.source?.url).toMatch(/^https:\/\//);
       expect(event.publicationStatus).toBe('published');
     }
@@ -367,6 +367,30 @@ describe('Agenda diária 29/11/2026', () => {
     expect(sabadoMagico26?.place).toBe('Contexto Bar e Restaurante');
     expect(sabadoMagico26?.description).toContain('BenzaDeus');
     expect(sabadoMagico26?.source?.url).toContain('3667204');
+
+    const deuMoBailao = agenda.find((event) => event.id === 'deu-mo-bailao-contexto-2026-12-04');
+    expect(deuMoBailao?.startsAt).toBe('2026-12-04T18:00:00-03:00');
+    expect(deuMoBailao?.endsAt).toBe('2026-12-05T04:00:00-03:00');
+    expect(deuMoBailao?.place).toBe('Contexto Bar e Restaurante');
+    expect(deuMoBailao?.description).toContain('MC Rick');
+    expect(deuMoBailao?.description).toContain('Tá Na Medida');
+    expect(deuMoBailao?.source?.url).toContain('3660369');
+    expect(deuMoBailao?.source?.verifiedAt).toBe('2026-12-01');
+
+    const surraSamambar = agenda.find((event) => event.id === 'surra-de-modao-samambar-2026-12-04');
+    expect(surraSamambar?.startsAt).toBe('2026-12-04T18:00:00-03:00');
+    expect(surraSamambar?.endsAt).toBe('2026-12-05T03:00:00-03:00');
+    expect(surraSamambar?.place).toBe('SamamBar');
+    expect(surraSamambar?.description).toContain('Surra de Modão');
+    expect(surraSamambar?.source?.url).toContain('3668573');
+    expect(surraSamambar?.source?.verifiedAt).toBe('2026-12-01');
+
+    const sabadoMagico05 = confirmedEventsNovember20.find((event) => event.id === 'sabado-magico-contexto-2026-12-05');
+    expect(sabadoMagico05?.publicationStatus).toBe('pending_review');
+    expect(sabadoMagico05?.startsAt).toBe('2026-12-05T11:00:00-03:00');
+    expect(sabadoMagico05?.endsAt).toBe('2026-12-06T04:00:00-03:00');
+    expect(sabadoMagico05?.source?.url).toContain('3667184');
+    expect(agenda.some((event) => event.id === 'sabado-magico-contexto-2026-12-05')).toBe(false);
 
     const vintagePending = confirmedEventsNovember20.find((event) => event.id === 'vintage-culture-brasilia-2026-12-11');
     expect(vintagePending?.publicationStatus).toBe('pending_review');

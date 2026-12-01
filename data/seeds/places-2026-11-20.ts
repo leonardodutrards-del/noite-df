@@ -667,4 +667,34 @@ export const additionalPlacesNovember20: Establishment[] = [
     publicRatingSummary: { sourceCount: 0, calculatedAt: '2026-11-30' },
   },
 
+
+  {
+    id: 'bar-toca-disco-cidade-ocidental',
+    name: 'Bar Toca Disco',
+    region: 'Cidade Ocidental · Entorno',
+    type: 'Bar',
+    description: 'Bar no Centro de Cidade Ocidental; a Prefeitura Municipal listou Toca Disco Bar na categoria Bar do Prêmio Melhores do Ano 2025, e o guia local confirma o endereço e os horários. Sem canal oficial próprio confirmado nesta rodada; manter como rascunho.',
+    address: 'Super Quadra 13, Quadra 4, Lote 54, Loja 02 — Centro, Cidade Ocidental, GO, 72880-532.',
+    vibe: [],
+    music: [],
+    audience: [],
+    operatingHours: {
+      text: 'Segunda e terça: fechado; quarta e quinta: 16h–00h; sexta: 16h–00h; sábado: 11h–02h; domingo: 16h–00h',
+      sourceUrl: 'https://observatorioluziense.com.br/lugar/bar-toca-disco-cidade-ocidental',
+      checkedAt: '2026-12-01',
+    },
+    mapsQuery: 'Bar Toca Disco, Super Quadra 13, Quadra 4, Lote 54, Loja 02, Cidade Ocidental, GO',
+    source: {
+      kind: 'official',
+      label: 'Prefeitura de Cidade Ocidental — Toca Disco Bar listado na categoria Bar; endereço e horários conferidos no guia local',
+      url: 'https://cidadeocidental.go.gov.br/premio-melhores-do-ano-de-2025-celebra-comercio-de-cidade-ocidental/',
+      verifiedAt: '2026-12-01',
+    },
+    verified: false,
+    ownerManaged: false,
+    crowdStatus: 'a confirmar',
+    weeklySchedule: [],
+    lastUpdated: '2026-12-01',
+    publicationStatus: 'draft',
+  },
 ];

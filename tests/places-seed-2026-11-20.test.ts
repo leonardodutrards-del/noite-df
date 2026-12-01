@@ -4,7 +4,7 @@ import { additionalPlacesNovember20 } from '@/data/seeds/places-2026-11-20';
 
 describe('Candidatos de estabelecimentos 30/11/2026', () => {
   it('mantém os vinte e um candidatos como rascunho até revisão', () => {
-    expect(additionalPlacesNovember20).toHaveLength(21);
+    expect(additionalPlacesNovember20).toHaveLength(22);
     expect(additionalPlacesNovember20.map((place) => place.id)).toEqual([
       'london-music-bar-asa-sul',
       'london-music-bar-aguas-claras',
@@ -27,6 +27,7 @@ describe('Candidatos de estabelecimentos 30/11/2026', () => {
       'churrasquinho-do-barbosinha-gama',
       'escola-da-costela-park-way',
       'dom-muster-cozinha-e-bar-samambaia',
+      'bar-toca-disco-cidade-ocidental',
     ]);
     expect(additionalPlacesNovember20.every((place) => place.publicationStatus === 'draft')).toBe(true);
     const barbosinha = additionalPlacesNovember20.find((place) => place.id === 'churrasquinho-do-barbosinha-gama');
@@ -45,6 +46,14 @@ describe('Candidatos de estabelecimentos 30/11/2026', () => {
     expect(domMuster?.source?.url).toBe('https://linktr.ee/dommusterbar');
     expect(domMuster?.source?.verifiedAt).toBe('2026-11-30');
     expect(domMuster?.publicationStatus).toBe('draft');
-    expect(places.some((place) => ['london-music-bar-asa-sul', 'london-music-bar-aguas-claras', 'new-mercadito-bar-e-restaurante', 'minas-brasilia-tenis-clube', 'cais-do-lago', 'capsula-bar', 'a-casa-de-jorge-saan', 'anexo-bz', 'club-gastrobar-valparaiso', 'new-khoder-lounge-bar', 'abencoado-bar-asa-norte', 'saguari-gastro-house-samambaia', 'refugio-cozinha-e-bar-samambaia', 'externa-club-asa-sul', 'parada-eixo-cozinha-e-bar', 'biroska-restaurante-choperia-planaltina-go', 'bico-de-brasa-planaltina-go', 'la-casa-pizzaria-planaltina-go', 'churrasquinho-do-barbosinha-gama', 'escola-da-costela-park-way', 'dom-muster-cozinha-e-bar-samambaia'].includes(place.id))).toBe(false);
+    const tocaDisco = additionalPlacesNovember20.find((place) => place.id === 'bar-toca-disco-cidade-ocidental');
+    expect(tocaDisco?.type).toBe('Bar');
+    expect(tocaDisco?.region).toBe('Cidade Ocidental · Entorno');
+    expect(tocaDisco?.address).toContain('Super Quadra 13');
+    expect(tocaDisco?.source?.url).toContain('cidadeocidental.go.gov.br');
+    expect(tocaDisco?.operatingHours?.sourceUrl).toContain('observatorioluziense.com.br');
+    expect(tocaDisco?.publicationStatus).toBe('draft');
+    expect(tocaDisco?.verified).toBe(false);
+    expect(places.some((place) => ['london-music-bar-asa-sul', 'london-music-bar-aguas-claras', 'new-mercadito-bar-e-restaurante', 'minas-brasilia-tenis-clube', 'cais-do-lago', 'capsula-bar', 'a-casa-de-jorge-saan', 'anexo-bz', 'club-gastrobar-valparaiso', 'new-khoder-lounge-bar', 'abencoado-bar-asa-norte', 'saguari-gastro-house-samambaia', 'refugio-cozinha-e-bar-samambaia', 'externa-club-asa-sul', 'parada-eixo-cozinha-e-bar', 'biroska-restaurante-choperia-planaltina-go', 'bico-de-brasa-planaltina-go', 'la-casa-pizzaria-planaltina-go', 'churrasquinho-do-barbosinha-gama', 'escola-da-costela-park-way', 'dom-muster-cozinha-e-bar-samambaia', 'bar-toca-disco-cidade-ocidental'].includes(place.id))).toBe(false);
   });
 });
