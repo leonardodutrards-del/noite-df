@@ -9,14 +9,22 @@ vi.mock('@/lib/supabase-admin', () => ({
 afterEach(() => vi.useRealTimers());
 
 describe('Agenda diária 02/12/2026', () => {
-  it('registra 60 eventos publicáveis e seis eventos pendentes de revisão', () => {
-    expect(confirmedEventsNovember20).toHaveLength(66);
-    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(66);
+  it('registra 60 eventos publicáveis e sete eventos pendentes de revisão', () => {
+    expect(confirmedEventsNovember20).toHaveLength(67);
+    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(67);
 
     const publishedEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'published');
     const pendingEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'pending_review');
     expect(publishedEvents).toHaveLength(60);
-    expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27', 'vintage-culture-brasilia-2026-12-11', 'sabado-magico-contexto-2026-12-05', 'we-the-funk-contexto-2026-12-03', 'pagode-do-gb-good-smoke-2026-12-04']);
+    expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27', 'vintage-culture-brasilia-2026-12-11', 'sabado-magico-contexto-2026-12-05', 'we-the-funk-contexto-2026-12-03', 'pagode-do-gb-good-smoke-2026-12-04', 'ninguem-de-ninguem-eclipse-luziania-2026-12-05']);
+
+    const eclipseEvent = confirmedEventsNovember20.find((event) => event.id === 'ninguem-de-ninguem-eclipse-luziania-2026-12-05');
+    expect(eclipseEvent?.startsAt).toBe('2026-12-05T22:00:00-03:00');
+    expect(eclipseEvent?.endsAt).toBe('2026-12-06T05:00:00-03:00');
+    expect(eclipseEvent?.place).toBe('Eclipse Lounge Bar');
+    expect(eclipseEvent?.publicationStatus).toBe('pending_review');
+    expect(eclipseEvent?.source?.url).toContain('3657735');
+
 
     for (const event of publishedEvents) {
       expect(event.startsAt).toBeTruthy();
@@ -150,6 +158,7 @@ describe('Agenda diária 02/12/2026', () => {
 
     expect(agenda.some((event) => event.id === 'we-the-funk-contexto-2026-12-03')).toBe(false);
     expect(agenda.some((event) => event.id === 'pagode-do-gb-good-smoke-2026-12-04')).toBe(false);
+    expect(agenda.some((event) => event.id === 'ninguem-de-ninguem-eclipse-luziania-2026-12-05')).toBe(false);
 
 
     const temporium = agenda.find((event) => event.id === 'temporium-uk-music-hall-2026-12-10');
