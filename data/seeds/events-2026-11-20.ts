@@ -1195,4 +1195,22 @@ export const confirmedEventsNovember20: EventItem[] = [
     publicationStatus: 'pending_review',
     source: symplaSource02('https://www.sympla.com.br/evento/pagode-do-gb-good-smoke-04-12/3661711'),
   },
+
+  {
+    id: 'ninguem-de-ninguem-eclipse-luziania-2026-12-05',
+    title: 'NINGUÉM É DE NINGUÉM — 2ª Edição',
+    place: 'Eclipse Lounge Bar',
+    region: 'Luziânia · Entorno',
+    dateLabel: 'Sábado, 05/12/2026 · 22h–05h (06/12)',
+    category: 'Festa / DJs',
+    description: 'Segunda edição da festa NINGUÉM É DE NINGUÉM, com comemoração do aniversário do Vitor DJ. A página oficial da Sympla identifica Eclipse Lounge Bar como local e produtor e informa endereço no Jardim Jockey Clube.',
+    startsAt: '2026-12-05T22:00:00-03:00',
+    endsAt: '2026-12-06T05:00:00-03:00',
+    expiresAt: '2026-12-06T05:00:00-03:00',
+    admissionNote: 'A divulgação menciona pulseira verde (TO ON) e vermelha (TO OFF); preço não aparece no conteúdo indexado. Pendente de revisão porque o estabelecimento ainda está em draft.',
+    sourceStatus: 'manual',
+    publicationStatus: 'pending_review',
+    source: symplaSource02('https://www.sympla.com.br/evento/ninguem-e-de-ninguem-2-edicao/3657735'),
+  },
+
 ];
