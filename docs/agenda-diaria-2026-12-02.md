@@ -56,8 +56,8 @@ Foram abertas **8 páginas de eventos futuros** para validação detalhada e uma
 
 ## Descoberta de estabelecimentos — Planaltina-GO e Park Way
 
-- **L'Assisi Pizzaria — Planaltina-GO**: nome, tipo e endereço QA 03, MC Loja 01, Setor Leste, CEP 73752-103 corroborados por listagem comercial recente e cadastro empresarial ativo. Telefones de fontes públicas divergem; telefone e Instagram foram omitidos. Preparado como **draft**. [RestaurantGuru](https://restaurantguru.com/LASSISI-PIZZARIA-Planaltina) · [CNPJ](https://www.cnpj.biz/34952486000180)
-- **Poucas e Boas Restaurante Grill — Planaltina-GO**: nome, atividade e endereço QC 03, MC Lote 25C, Setor Oeste, CEP 73750-230 corroborados por ficha de negócio e registro empresarial ativo. Telefones divergem; omitidos. Preparado como **draft**. [CNPJ](https://cnpj.biz/58503243000122) · [Solutudo](https://www.solutudo.com.br/empresas/go/planaltina-goias/restaurantes/cafe-bistro-poucas-e-boas-ltda-36643835)
+- **L'Assisi Pizzaria — Planaltina-GO**: RestaurantGuru atualizado há 6 dias registra a pizzaria, endereço QA 03, MC Loja 01, CEP 73752-103 e avaliação Google 4,7/5 (1.002 avaliações). A ficha cita @lassisipizzaria, mas o perfil direto não abriu; telefone e Instagram foram omitidos. Preparado como **draft**. [RestaurantGuru](https://restaurantguru.com/LASSISI-PIZZARIA-Planaltina)
+- **Poucas e Boas Restaurante Grill — Planaltina-GO**: Solutudo informa CNPJ ativo, atividade de restaurante e endereço QC 03, MC Lote 25C, Setor Oeste, CEP 73750-230; ficha de negócio também apresenta avaliações e horário. Telefones divergem entre fontes; omitidos. Preparado como **draft**. [Solutudo](https://www.solutudo.com.br/empresas/go/planaltina-goias/restaurantes/cafe-bistro-poucas-e-boas-ltda-36643835)
 - Caverna Drinks e Petiscos, Biroska Restaurante e Choperia, Bico de Brasa e La Casa Pizzaria já constam como candidatos/drafts; nenhum foi duplicado.
 - No Park Way, a busca retornou principalmente salões e espaços voltados a casamentos/eventos sociais. Nenhum novo bar/restaurante teve fonte e identidade suficientes para draft nesta rodada; Escola da Costela já está em draft.
 
