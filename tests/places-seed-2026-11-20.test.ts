@@ -3,8 +3,8 @@ import { places } from '@/data/places';
 import { additionalPlacesNovember20 } from '@/data/seeds/places-2026-11-20';
 
 describe('Candidatos de estabelecimentos 02/12/2026', () => {
-  it('mantém os vinte e um candidatos como rascunho até revisão', () => {
-    expect(additionalPlacesNovember20).toHaveLength(24);
+  it('mantém os vinte e cinco candidatos como rascunho até revisão', () => {
+    expect(additionalPlacesNovember20).toHaveLength(25);
     expect(additionalPlacesNovember20.map((place) => place.id)).toEqual([
       'london-music-bar-asa-sul',
       'london-music-bar-aguas-claras',
@@ -30,6 +30,7 @@ describe('Candidatos de estabelecimentos 02/12/2026', () => {
       'bar-toca-disco-cidade-ocidental',
       'lassisi-pizzaria-planaltina-go',
       'poucas-e-boas-restaurante-grill-planaltina-go',
+      'eclipse-lounge-bar-luziania',
     ]);
     expect(additionalPlacesNovember20.every((place) => place.publicationStatus === 'draft')).toBe(true);
     const barbosinha = additionalPlacesNovember20.find((place) => place.id === 'churrasquinho-do-barbosinha-gama');
@@ -68,6 +69,15 @@ describe('Candidatos de estabelecimentos 02/12/2026', () => {
     expect(poucasBoas?.address).toContain('73750-230');
     expect(poucasBoas?.source?.url).toContain('solutudo.com.br/empresas/go/planaltina-goias/restaurantes/cafe-bistro-poucas-e-boas-ltda-36643835');
     expect(poucasBoas?.publicationStatus).toBe('draft');
-    expect(places.some((place) => ['london-music-bar-asa-sul', 'london-music-bar-aguas-claras', 'new-mercadito-bar-e-restaurante', 'minas-brasilia-tenis-clube', 'cais-do-lago', 'capsula-bar', 'a-casa-de-jorge-saan', 'anexo-bz', 'club-gastrobar-valparaiso', 'new-khoder-lounge-bar', 'abencoado-bar-asa-norte', 'saguari-gastro-house-samambaia', 'refugio-cozinha-e-bar-samambaia', 'externa-club-asa-sul', 'parada-eixo-cozinha-e-bar', 'biroska-restaurante-choperia-planaltina-go', 'bico-de-brasa-planaltina-go', 'la-casa-pizzaria-planaltina-go', 'churrasquinho-do-barbosinha-gama', 'escola-da-costela-park-way', 'dom-muster-cozinha-e-bar-samambaia', 'bar-toca-disco-cidade-ocidental', 'lassisi-pizzaria-planaltina-go', 'poucas-e-boas-restaurante-grill-planaltina-go'].includes(place.id))).toBe(false);
+
+    const eclipse = additionalPlacesNovember20.find((place) => place.id === 'eclipse-lounge-bar-luziania');
+    expect(eclipse?.type).toBe('Bar');
+    expect(eclipse?.region).toBe('Luziânia · Entorno');
+    expect(eclipse?.address).toContain('Jardim Jockey Clube');
+    expect(eclipse?.source?.url).toContain('3657735');
+    expect(eclipse?.publicationStatus).toBe('draft');
+    expect(eclipse?.verified).toBe(false);
+
+    expect(places.some((place) => ['london-music-bar-asa-sul', 'london-music-bar-aguas-claras', 'new-mercadito-bar-e-restaurante', 'minas-brasilia-tenis-clube', 'cais-do-lago', 'capsula-bar', 'a-casa-de-jorge-saan', 'anexo-bz', 'club-gastrobar-valparaiso', 'new-khoder-lounge-bar', 'abencoado-bar-asa-norte', 'saguari-gastro-house-samambaia', 'refugio-cozinha-e-bar-samambaia', 'externa-club-asa-sul', 'parada-eixo-cozinha-e-bar', 'biroska-restaurante-choperia-planaltina-go', 'bico-de-brasa-planaltina-go', 'la-casa-pizzaria-planaltina-go', 'churrasquinho-do-barbosinha-gama', 'escola-da-costela-park-way', 'dom-muster-cozinha-e-bar-samambaia', 'bar-toca-disco-cidade-ocidental', 'lassisi-pizzaria-planaltina-go', 'poucas-e-boas-restaurante-grill-planaltina-go', 'eclipse-lounge-bar-luziania'].includes(place.id))).toBe(false);
   });
 });
