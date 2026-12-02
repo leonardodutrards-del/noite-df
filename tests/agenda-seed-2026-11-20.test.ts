@@ -9,14 +9,14 @@ vi.mock('@/lib/supabase-admin', () => ({
 afterEach(() => vi.useRealTimers());
 
 describe('Agenda diária 02/12/2026', () => {
-  it('registra 55 eventos publicáveis e quatro eventos pendentes de revisão', () => {
-    expect(confirmedEventsNovember20).toHaveLength(57);
-    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(57);
+  it('registra 60 eventos publicáveis e seis eventos pendentes de revisão', () => {
+    expect(confirmedEventsNovember20).toHaveLength(66);
+    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(66);
 
     const publishedEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'published');
     const pendingEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'pending_review');
-    expect(publishedEvents).toHaveLength(53);
-    expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27', 'vintage-culture-brasilia-2026-12-11', 'sabado-magico-contexto-2026-12-05']);
+    expect(publishedEvents).toHaveLength(60);
+    expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27', 'vintage-culture-brasilia-2026-12-11', 'sabado-magico-contexto-2026-12-05', 'we-the-funk-contexto-2026-12-03', 'pagode-do-gb-good-smoke-2026-12-04']);
 
     for (const event of publishedEvents) {
       expect(event.startsAt).toBeTruthy();
@@ -102,6 +102,55 @@ describe('Agenda diária 02/12/2026', () => {
     expect(curral?.endsAt).toBe('2026-12-06T05:00:00-03:00');
     expect(curral?.place).toBe('Cais do Lago');
     expect(curral?.source?.url).toContain('3653158');
+
+    const distorsao = agenda.find((event) => event.id === 'distorsao-complexo-2026-12-04');
+    expect(distorsao?.startsAt).toBe('2026-12-04T21:00:00-03:00');
+    expect(distorsao?.endsAt).toBe('2026-12-05T05:00:00-03:00');
+    expect(distorsao?.place).toBe('Complexo Fora do Eixo');
+    expect(distorsao?.description).toContain('Henry TH Hanai');
+    expect(distorsao?.source?.url).toContain('3655113');
+
+    const sabadoOscarito = agenda.find((event) => event.id === 'sabado-oscarito-2026-12-05');
+    expect(sabadoOscarito?.startsAt).toBe('2026-12-05T18:00:00-03:00');
+    expect(sabadoOscarito?.endsAt).toBe('2026-12-06T02:00:00-03:00');
+    expect(sabadoOscarito?.place).toBe('Oscarito Brasília');
+    expect(sabadoOscarito?.description).toContain('Enzo & Rafael');
+    expect(sabadoOscarito?.source?.url).toContain('3671909');
+
+    const seasons = agenda.find((event) => event.id === 'seasons-infinu-2026-12-05');
+    expect(seasons?.startsAt).toBe('2026-12-05T23:00:00-03:00');
+    expect(seasons?.endsAt).toBe('2026-12-06T02:00:00-03:00');
+    expect(seasons?.place).toBe('Infinu Comunidade Criativa');
+    expect(seasons?.source?.url).toContain('/events/seasons');
+
+    const eighties = agenda.find((event) => event.id === 'the-80s-x-90s-galpao-17-2026-12-05');
+    expect(eighties?.startsAt).toBe('2026-12-05T20:00:00-03:00');
+    expect(eighties?.endsAt).toBe('2026-12-06T02:00:00-03:00');
+    expect(eighties?.place).toBe('Galpão 17');
+    expect(eighties?.source?.url).toContain('3563598');
+
+    const sambinhaDec05 = agenda.find((event) => event.id === 'sambinha-da-vila-minas-brasilia-2026-12-05');
+    expect(sambinhaDec05?.startsAt).toBe('2026-12-05T18:00:00-03:00');
+    expect(sambinhaDec05?.endsAt).toBe('2026-12-06T02:00:00-03:00');
+    expect(sambinhaDec05?.place).toBe('Minas Brasília Tênis Clube');
+    expect(sambinhaDec05?.source?.url).toContain('3670948');
+
+    const gafieira = agenda.find((event) => event.id === 'gafieira-beira-lago-2026-12-06');
+    expect(gafieira?.startsAt).toBe('2026-12-06T15:00:00-03:00');
+    expect(gafieira?.endsAt).toBe('2026-12-06T23:45:00-03:00');
+    expect(gafieira?.place).toBe('Estação Beira Lago');
+    expect(gafieira?.description).toContain('Célia Rabelo');
+    expect(gafieira?.source?.url).toContain('3617474');
+
+    const upupa = agenda.find((event) => event.id === 'upupa-estacao-beira-lago-2026-12-05');
+    expect(upupa?.startsAt).toBe('2026-12-05T20:00:00-03:00');
+    expect(upupa?.endsAt).toBe('2026-12-06T04:00:00-03:00');
+    expect(upupa?.place).toBe('Estação Beira Lago');
+    expect(upupa?.source?.url).toContain('3611747');
+
+    expect(agenda.some((event) => event.id === 'we-the-funk-contexto-2026-12-03')).toBe(false);
+    expect(agenda.some((event) => event.id === 'pagode-do-gb-good-smoke-2026-12-04')).toBe(false);
+
 
     const temporium = agenda.find((event) => event.id === 'temporium-uk-music-hall-2026-12-10');
     expect(temporium?.startsAt).toBe('2026-12-10T20:00:00-03:00');
