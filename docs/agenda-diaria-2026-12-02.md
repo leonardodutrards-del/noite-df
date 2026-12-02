@@ -7,7 +7,7 @@
 - Lote concluído: **10 estabelecimentos** — cinco prioritários (Arena P10, Bar Stilo 10, Decky Bar, Telebar e Narguimania Show Bar) e cinco da fila geral mais antiga (Fogão Goiano, Bardot Music Bar, Fiel Bar e Distribuidora, SHOT Rock Bar e Birosca do Conic).
 - Foram gravados **11 checks operacionais** em `agenda_source_checks` (dois para SHOT Rock Bar, por fontes distintas). Após o lote: **91/104** com check nos últimos 7 dias, **32/104** nas últimas 24 horas e **13/104** pendentes de check recente. Totais: **458 data_sources / 851 agenda_source_checks**; 34 checks ocorreram nas últimas 24 horas.
 - Não foi criada tabela ou alterado schema. Nenhuma linha de conteúdo foi inserida diretamente em `public.establishments` ou `public.events`; os checks operacionais foram registrados na trilha existente.
-- Próxima fila geral, respeitando a data do último check: Clube AQUA (Cidade Ocidental), Trends Pub (Gama), Brasileirinho Bar e Restaurante, Chopp Brasília Bier Sobradinho, Clube 27 Bar, Latinos Bar, Palorama Burguer — Quadra 8, Palorama Burguer — Sobradinho II, Bar do Assis e Bahrein Cozinha e Bar. Permanecem depois desses dez: Figueiredo Cozinha e Bar, Bar Godofredo e Circuito de Comitivas de Planaltina-GO.
+- Próxima fila geral, respeitando a data do último check: Clube AQUA (Cidade Ocidental), Trends Pub (Gama), Brasileirinho Bar e Restaurante, Chopp Brasília Bier Sobradinho, Clube 27 Bar, Latinos Bar, Palorama Burguer — Quadra 8, Palorama Burguer — Sobradinho II, Bar do Assis e Bahrein Cozinha e Bar. Permanecem depois desses dez: Figueiredo Cozinha e Bar, Bar Godofredo, Circuito de Comitivas de Planaltina-GO e Outback Steakhouse — Conjunto Nacional.
 - Próximo rodízio prioritário: Complexo Fora do Eixo, Contexto Bar, Oscarito Brasília, Eita Lounge Bar e Oito Gastrobar.
 
 ## Auditoria dos 10 estabelecimentos
@@ -32,7 +32,7 @@
 
 ## Eventos — varredura reforçada de quarta-feira
 
-Foram abertas **8 páginas de eventos futuros** para validação detalhada e uma página adicional de evento já listado não abriu; total de 9 tentativas, abaixo do limite de 15. O seed da PR passa a **59 registros: 55 publicados e 4 em pending_review**.
+Foram abertas **15 páginas no total** para validação detalhada (14 URLs únicas; uma reabertura inadvertida da página do CURRAL, já verificada anteriormente) e houve uma tentativa adicional que não abriu. O limite de 15 páginas foi atingido; não foram feitas novas aberturas detalhadas. O seed da PR passa a **66 registros: 60 publicados e 6 em pending_review**.
 
 ### Novos eventos confirmados e preparados no seed
 
@@ -44,6 +44,31 @@ Foram abertas **8 páginas de eventos futuros** para validação detalhada e uma
 - **FARRA com Guterres & Convidados — Varanda do Contexto**, domingo **06/12**, 15h–04h (07/12), Setor de Clubes Sul. Piseiro e funk; evento 18+ e couvert obrigatório para ingressos VIP. [Sympla](https://www.sympla.com.br/evento/farra-com-guterres-convidados-final-copa-do-brasil-06-12-varanda-contexto-bar/3672213)
 - **Forró na Varanda — Contexto**, terça **08/12**, 18h–01h (09/12), Setor de Clubes Sul. Forró ao vivo e dançarinos; evento 18+ e couvert obrigatório para ingressos VIP. [Sympla](https://www.sympla.com.br/evento/forro-na-varanda-08-12-varanda-do-contexto/3667151)
 - **Vikings Pub — Banda Venosa + The Reds**, sexta **11/12**, 18h–02h (12/12), SIG/Sudoeste. DJ Leo Machado, The Reds e Venosa. Meia a R$ 60, promocional a R$ 70 e inteira a R$ 120, mais taxas. O Vikings Pub permanece candidato draft; evento confirmado em página oficial da casa. [PagTickets](https://vikingspubbrasilia.pagtickets.com.br/1112-sexta-feira-banda-venosa-the-reds__27249/)
+
+
+
+### Complemento da varredura de quarta-feira — 02/12
+
+**Sete eventos confirmados adicionados ao seed:**
+
+- **Distorsão — O Grave Muda Tudo**, sexta **04/12**, 21h–05h, Complexo Fora do Eixo/SAAN; Henry TH Hanai, Tr BEAT, Samon Pessoa, Kazais Costa e Youssef. [Sympla](https://www.sympla.com.br/evento/distorsao-04-de-dezembro/3655113)
+- **Sábadô no Oscarito**, sábado **05/12**, 18h–02h, SIG; DJ Primo, Boteco do Clima, Enzo & Rafael e Banda Dexcomplica. A página informa taxa antecipada de R$ 20 para happy hour até 21h e complemento após esse horário. [Sympla](https://www.sympla.com.br/evento/sabado-no-oscarito/3671909)
+- **Seasons — Mandelão da Seasons**, sábado **05/12**, 23h–02h, Infinu/Asa Sul; DJ Samon Pessoa e DJ Dez. Fonte oficial Shotgun indexada; abertura direta não repetida por limite de páginas. [Shotgun](https://shotgun.live/pt-pt/events/seasons)
+- **The 80s X 90s — Fantasy Party, Episódio 3**, sábado **05/12**, 20h–02h, Galpão 17/Guará; festa temática com DJ Wendel Sousa e VJ/DJ Wellington. Fonte oficial Sympla indexada. [Sympla](https://www.sympla.com.br/evento/lgc/3563598)
+- **Sambinha da Vila — 05/12**, sábado **05/12**, 18h–02h, Minas Brasília Tênis Clube/Asa Norte; roda de samba 360º. O espaço continua como candidato draft, mas a página oficial confirma a edição e o ingresso. [Sympla](https://www.sympla.com.br/evento/sambinha-da-vila-05-12/3670948)
+- **UPUPA — House Edition**, sábado **05/12**, 20h–04h, Estação Beira Lago/Setor de Clubes Sul; Bavok, Laura Solar, Truecall, Yan Vargas e Zaranza. O espaço continua como candidato draft. [Sympla](https://www.sympla.com.br/evento/lgc/3611747)
+- **Gafieira à Beira-Lago**, domingo **06/12**, 15h–23h45, Estação Beira Lago; Banda Coisa Nossa, Célia Rabelo e DJs convidados. O espaço continua como candidato draft. [Sympla](https://www.sympla.com.br/evento/gafieira-a-beira-lago/3617474)
+
+**Dois eventos adicionados como pending_review, sem publicação na agenda pública:**
+
+- **We The Funk**, quinta **03/12**, Contexto: cabeçalho da página indica 18h, enquanto o texto descreve início “a partir das 21h”. O conflito de horário exige confirmação antes de publicar. [Sympla](https://www.sympla.com.br/evento/we-the-funk-03-12-varanda-do-contexto-o-funk-e-nosso/3667160)
+- **Pagode do GB — Good Smoke**, sexta **04/12**, 17h30–23h45, Pro DF: página oficial informa Pagode do GB, Papel Marchê, Degradê, Samba e Magia e DJ Pablo Gomes. Good Smoke não consta entre os estabelecimentos publicados; não foi criado perfil porque a descoberta desta rodada já cobriu Planaltina-GO e Park Way. Mantido em revisão até deduplicação e validação do estabelecimento. [Sympla](https://www.sympla.com.br/evento/pagode-do-gb-good-smoke-04-12/3661711)
+
+**Outros sinais externos ainda pendentes de vinculação:** Bagaço da Laranja na Espelunca (05/12, horário não recuperado); Festival do Ninjas Sushi na Pizzaria São Paulo (06/12, 11h–16h); Ju Marques no Amsterdam Bar (05/12, 20h–03h); Sexta Gode na Ascade (04/12, 20h–06h); e Ensaio do Leozinho no Rasco Boteco e Brasa (04/12, com divergência textual de data no corpo da página). Nenhum foi associado a estabelecimento publicado ou inserido no seed.
+
+**Revalidações:** Sábado Mágico de 05/12 permanece pendente pela sobreposição de horário/local com a divulgação da FeijoADA; a página oficial foi reaberta e confirma a programação, mas não resolve se é uma edição distinta. CURRAL foi reaberto inadvertidamente nesta rodada, sem alteração dos dados já registrados.
+
+**Supabase:** serão registradas 10 fontes oficiais de eventos e 10 checks em data_sources/agenda_source_checks. A tabela public.events permanece com 60 registros históricos (49 expired, 3 draft, 8 pending_review), zero eventos futuros e zero eventos futuros publicados; nenhum conteúdo foi inserido diretamente em public.events.
 
 ### Revalidados sem duplicação
 
