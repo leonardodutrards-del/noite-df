@@ -8,14 +8,14 @@ vi.mock('@/lib/supabase-admin', () => ({
 
 afterEach(() => vi.useRealTimers());
 
-describe('Agenda diária 01/12/2026', () => {
-  it('registra 45 eventos publicáveis e três eventos pendentes de revisão', () => {
-    expect(confirmedEventsNovember20).toHaveLength(51);
+describe('Agenda diária 02/12/2026', () => {
+  it('registra 55 eventos publicáveis e quatro eventos pendentes de revisão', () => {
+    expect(confirmedEventsNovember20).toHaveLength(59);
     expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(51);
 
     const publishedEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'published');
     const pendingEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'pending_review');
-    expect(publishedEvents).toHaveLength(47);
+    expect(publishedEvents).toHaveLength(55);
     expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27', 'vintage-culture-brasilia-2026-12-11', 'sabado-magico-contexto-2026-12-05']);
 
     for (const event of publishedEvents) {
@@ -23,7 +23,7 @@ describe('Agenda diária 01/12/2026', () => {
       expect(event.expiresAt).toBeTruthy();
       if (event.endsAt) expect(event.expiresAt).toBe(event.endsAt);
       expect(event.source?.kind).toBe('official');
-      expect(['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01']).toContain(event.source?.verifiedAt);
+      expect(['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02']).toContain(event.source?.verifiedAt);
       expect(event.source?.url).toMatch(/^https:\/\//);
       expect(event.publicationStatus).toBe('published');
     }
@@ -391,6 +391,55 @@ describe('Agenda diária 01/12/2026', () => {
     expect(sabadoMagico05?.endsAt).toBe('2026-12-06T04:00:00-03:00');
     expect(sabadoMagico05?.source?.url).toContain('3667184');
     expect(agenda.some((event) => event.id === 'sabado-magico-contexto-2026-12-05')).toBe(false);
+
+    const vikings03 = agenda.find((event) => event.id === 'vikings-pub-lavi-o-bando-2026-12-03');
+    expect(vikings03?.startsAt).toBe('2026-12-03T18:00:00-03:00');
+    expect(vikings03?.endsAt).toBe('2026-12-04T02:00:00-03:00');
+    expect(vikings03?.place).toBe('Vikings Pub Brasília');
+    expect(vikings03?.source?.url).toContain('0312-quinta-banda-lavi-o-bando');
+    expect(vikings03?.source?.verifiedAt).toBe('2026-12-02');
+
+    const lacre001 = agenda.find((event) => event.id === 'lacre-001-birosca-conic-2026-12-04');
+    expect(lacre001?.startsAt).toBe('2026-12-04T22:00:00-03:00');
+    expect(lacre001?.endsAt).toBe('2026-12-05T06:00:00-03:00');
+    expect(lacre001?.place).toBe('Birosca do Conic Pub');
+    expect(lacre001?.source?.url).toContain('lacre-001');
+
+    const vikings05 = agenda.find((event) => event.id === 'vikings-pub-dz6-lado-hostil-2026-12-05');
+    expect(vikings05?.startsAt).toBe('2026-12-05T18:00:00-03:00');
+    expect(vikings05?.endsAt).toBe('2026-12-06T02:30:00-03:00');
+    expect(vikings05?.description).toContain('DZ6');
+    expect(vikings05?.source?.url).toContain('0512-sabado-dz6');
+
+    const garoto = agenda.find((event) => event.id === 'garoto-circo-dancante-birosca-conic-2026-12-05');
+    expect(garoto?.startsAt).toBe('2026-12-05T23:00:00-03:00');
+    expect(garoto?.endsAt).toBe('2026-12-06T07:00:00-03:00');
+    expect(garoto?.place).toBe('Birosca do Conic Pub');
+    expect(garoto?.source?.url).toContain('05-12-garoto-o-circo-dancante');
+
+    const pedroSelva = agenda.find((event) => event.id === 'pedro-selva-welcome-to-the-jungle-london-2026-12-05');
+    expect(pedroSelva?.startsAt).toBe('2026-12-05T20:00:00-03:00');
+    expect(pedroSelva?.endsAt).toBe('2026-12-06T03:00:00-03:00');
+    expect(pedroSelva?.place).toBe('London Music Bar — Asa Sul');
+    expect(pedroSelva?.source?.url).toContain('3667286');
+
+    const farra06 = agenda.find((event) => event.id === 'farra-guterres-contexto-2026-12-06');
+    expect(farra06?.startsAt).toBe('2026-12-06T15:00:00-03:00');
+    expect(farra06?.endsAt).toBe('2026-12-07T04:00:00-03:00');
+    expect(farra06?.place).toBe('Contexto Bar e Restaurante');
+    expect(farra06?.source?.url).toContain('3672213');
+
+    const forro08 = agenda.find((event) => event.id === 'forro-na-varanda-contexto-2026-12-08');
+    expect(forro08?.startsAt).toBe('2026-12-08T18:00:00-03:00');
+    expect(forro08?.endsAt).toBe('2026-12-09T01:00:00-03:00');
+    expect(forro08?.place).toBe('Contexto Bar e Restaurante');
+    expect(forro08?.source?.url).toContain('3667151');
+
+    const vikings11 = agenda.find((event) => event.id === 'vikings-pub-venosa-the-reds-2026-12-11');
+    expect(vikings11?.startsAt).toBe('2026-12-11T18:00:00-03:00');
+    expect(vikings11?.endsAt).toBe('2026-12-12T02:00:00-03:00');
+    expect(vikings11?.description).toContain('Venosa');
+    expect(vikings11?.source?.url).toContain('1112-sexta-feira-banda-venosa-the-reds');
 
     const vintagePending = confirmedEventsNovember20.find((event) => event.id === 'vintage-culture-brasilia-2026-12-11');
     expect(vintagePending?.publicationStatus).toBe('pending_review');
