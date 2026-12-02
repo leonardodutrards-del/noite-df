@@ -10,12 +10,12 @@ afterEach(() => vi.useRealTimers());
 
 describe('Agenda diária 02/12/2026', () => {
   it('registra 55 eventos publicáveis e quatro eventos pendentes de revisão', () => {
-    expect(confirmedEventsNovember20).toHaveLength(59);
-    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(51);
+    expect(confirmedEventsNovember20).toHaveLength(57);
+    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(57);
 
     const publishedEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'published');
     const pendingEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'pending_review');
-    expect(publishedEvents).toHaveLength(55);
+    expect(publishedEvents).toHaveLength(53);
     expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27', 'vintage-culture-brasilia-2026-12-11', 'sabado-magico-contexto-2026-12-05']);
 
     for (const event of publishedEvents) {
@@ -399,11 +399,12 @@ describe('Agenda diária 02/12/2026', () => {
     expect(vikings03?.source?.url).toContain('0312-quinta-banda-lavi-o-bando');
     expect(vikings03?.source?.verifiedAt).toBe('2026-12-02');
 
-    const lacre001 = agenda.find((event) => event.id === 'lacre-001-birosca-conic-2026-12-04');
+    const lacre001 = agenda.find((event) => event.id === 'lacre-001-birosca-2026-12-04');
     expect(lacre001?.startsAt).toBe('2026-12-04T22:00:00-03:00');
     expect(lacre001?.endsAt).toBe('2026-12-05T06:00:00-03:00');
     expect(lacre001?.place).toBe('Birosca do Conic Pub');
     expect(lacre001?.source?.url).toContain('lacre-001');
+    expect(lacre001?.source?.verifiedAt).toBe('2026-12-02');
 
     const vikings05 = agenda.find((event) => event.id === 'vikings-pub-dz6-lado-hostil-2026-12-05');
     expect(vikings05?.startsAt).toBe('2026-12-05T18:00:00-03:00');
@@ -411,11 +412,12 @@ describe('Agenda diária 02/12/2026', () => {
     expect(vikings05?.description).toContain('DZ6');
     expect(vikings05?.source?.url).toContain('0512-sabado-dz6');
 
-    const garoto = agenda.find((event) => event.id === 'garoto-circo-dancante-birosca-conic-2026-12-05');
+    const garoto = agenda.find((event) => event.id === 'garoto-circo-dancante-birosca-2026-12-05');
     expect(garoto?.startsAt).toBe('2026-12-05T23:00:00-03:00');
     expect(garoto?.endsAt).toBe('2026-12-06T07:00:00-03:00');
-    expect(garoto?.place).toBe('Birosca do Conic Pub');
+    expect(garoto?.place).toBe('Birosca do Conic Pub / Arena Conic');
     expect(garoto?.source?.url).toContain('05-12-garoto-o-circo-dancante');
+    expect(garoto?.source?.verifiedAt).toBe('2026-12-02');
 
     const pedroSelva = agenda.find((event) => event.id === 'pedro-selva-welcome-to-the-jungle-london-2026-12-05');
     expect(pedroSelva?.startsAt).toBe('2026-12-05T20:00:00-03:00');
