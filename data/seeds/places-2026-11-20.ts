@@ -750,4 +750,32 @@ export const additionalPlacesNovember20: Establishment[] = [
     publicRatings: [],
     publicRatingSummary: { sourceCount: 0, calculatedAt: '2026-12-02' },
   },
+
+  {
+    id: 'eclipse-lounge-bar-luziania',
+    name: 'Eclipse Lounge Bar',
+    region: 'Luziânia · Entorno',
+    type: 'Bar',
+    description: 'Lounge bar e casa noturna no Jardim Jockey Clube, em Luziânia/GO, com festas temáticas, DJs, drinks e narguilé. Páginas oficiais da Sympla identificam o estabelecimento como local e produtor de eventos em 2026, com nova programação em dezembro; endereço corroborado por ficha comercial de mapas. Mantido em draft até revisão editorial.',
+    address: 'Avenida JK, Quadra 15, Lote 12 — Jardim Jockey Clube/Ipê, Luziânia/GO, 72850-725.',
+    vibe: ['festas', 'drinks', 'narguilé'],
+    music: ['DJs'],
+    audience: [],
+    mapsQuery: 'Eclipse Lounge Bar, Avenida JK, Quadra 15 Lote 12, Jardim Jockey Clube, Luziânia, GO, 72850-725',
+    source: {
+      kind: 'official',
+      label: 'Sympla — página oficial de evento e produtor Eclipse Lounge Bar; endereço confirmado em páginas da casa',
+      url: 'https://www.sympla.com.br/evento/ninguem-e-de-ninguem-2-edicao/3657735',
+      verifiedAt: '2026-12-02',
+    },
+    verified: false,
+    publicationStatus: 'draft',
+    ownerManaged: false,
+    crowdStatus: 'a confirmar',
+    weeklySchedule: [],
+    lastUpdated: '2026-12-02',
+    publicRatings: [],
+    publicRatingSummary: { sourceCount: 0, calculatedAt: '2026-12-02' },
+  },
+
 ];
