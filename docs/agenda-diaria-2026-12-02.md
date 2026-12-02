@@ -32,7 +32,7 @@
 
 ## Eventos — varredura reforçada de quarta-feira
 
-Foram abertas **8 páginas de eventos futuros** para validação detalhada, abaixo do limite de 15. O seed da PR passa a **59 registros: 55 publicados e 4 em pending_review**.
+Foram abertas **8 páginas de eventos futuros** para validação detalhada e uma página adicional de evento já listado não abriu; total de 9 tentativas, abaixo do limite de 15. O seed da PR passa a **59 registros: 55 publicados e 4 em pending_review**.
 
 ### Novos eventos confirmados e preparados no seed
 
@@ -52,7 +52,7 @@ Foram abertas **8 páginas de eventos futuros** para validação detalhada, abai
 - **MOLHADÊRA**, 06/12, Complexo Fora do Eixo — já estava no seed.
 - **CURRAL — Surra de Modão**, 05/12, Cais do Lago — já estava no seed.
 - **Sábado Mágico**, 05/12, Contexto — continua em `pending_review` por possível sobreposição com divulgação de FeijoADA no mesmo horário/local.
-- Nenhum evento foi cancelado ou expirado nesta rodada. A tabela `public.events` continua com **60 registros, zero futuros e zero futuros publicados**; nenhum evento foi inserido diretamente nela.
+- **Nojo de Farra**, 04/12, já consta no seed no mesmo local e tem horário sobreposto a Lacre 001 (19h–03h versus 22h–06h). A página do Nojo não abriu nesta rodada; os dois anúncios têm títulos e fontes diferentes. Mantidos sem alteração e sinalizados para confirmação operacional do local. Nenhum evento foi cancelado ou expirado nesta rodada. A tabela `public.events` continua com **60 registros, zero futuros e zero futuros publicados**; nenhum evento foi inserido diretamente nela.
 
 ## Descoberta de estabelecimentos — Planaltina-GO e Park Way
 
