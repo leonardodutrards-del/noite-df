@@ -32,7 +32,7 @@
 
 ## Eventos — varredura reforçada de quarta-feira
 
-Foram abertas **15 páginas no total** para validação detalhada (14 URLs únicas; uma reabertura inadvertida da página do CURRAL, já verificada anteriormente) e houve uma tentativa adicional que não abriu. O limite de 15 páginas foi atingido; não foram feitas novas aberturas detalhadas. O seed da PR passa a **66 registros: 60 publicados e 6 em pending_review**.
+Foram abertas **15 páginas no total** para validação detalhada (14 URLs únicas; uma reabertura inadvertida da página do CURRAL, já verificada anteriormente) e houve uma tentativa adicional que não abriu. O limite de 15 páginas foi atingido; não foram feitas novas aberturas detalhadas. O seed da PR passa a **67 registros: 60 publicados e 7 em pending_review**.
 
 ### Novos eventos confirmados e preparados no seed
 
@@ -91,3 +91,13 @@ Foram abertas **15 páginas no total** para validação detalhada (14 URLs únic
 - Reutilizada a **PR #163**, ainda draft e sem merge. Atualizados os seeds de eventos e estabelecimentos, os testes correspondentes e este relatório.
 - O head final deste relatório ainda precisa de CI e Preview próprios; resultados de commits anteriores não são usados como prova.
 - **Sem merge, sem escrita de conteúdo em produção e sem publicação em redes sociais.** Nenhum estabelecimento foi contatado.
+
+## Complemento final — Luziânia/GO (02/12)
+
+- **Novo candidato em draft: Eclipse Lounge Bar**, região Luziânia · Entorno. Endereço: Avenida JK, Quadra 15, Lote 12 — Jardim Jockey Clube/Ipê, Luziânia/GO, 72850-725. Páginas oficiais da Sympla identificam a casa como local e produtora, descrevem drinks, narguilé e música e mostram atividade em 2026; a ficha comercial de mapas corrobora o endereço. O perfil foi acrescentado ao seed como `draft`, sem Instagram, telefone ou preço inventados.
+- **NINGUÉM É DE NINGUÉM — 2ª Edição**, sábado **05/12**, 22h–05h de domingo, Eclipse Lounge Bar. Página oficial: [Sympla](https://www.sympla.com.br/evento/ninguem-e-de-ninguem-2-edicao/3657735). Incluído no seed como `pending_review`, fora da agenda pública, porque o estabelecimento ainda está em draft. Preço não aparece no conteúdo indexado.
+- **Ressaca do Silva**, sábado **05/12**, Jardim Ingá: página oficial [Sympla](https://www.sympla.com.br/evento/ressaca-do-silva/3667261) apresenta conflito entre metadados (21h–17h do dia seguinte) e descrição (a partir das 14h; portões às 21h), além de informar que o endereço será divulgado no dia. Mantido apenas como lead pendente; não foi incluído no seed.
+- A busca em Brasilinha/Planaltina-GO e Luziânia não duplicou Caverna Drinks, Quiosque Maranhense, Sushi Ingá Prime, L'Assisi ou Poucas e Boas: os quatro últimos/primeiros já constam na fila de drafts desta PR ou no Supabase. Nenhum novo perfil foi publicado.
+- Três fontes foram registradas em `data_sources` e três checks `baseline` em `agenda_source_checks` para Eclipse Lounge Bar, NINGUÉM É DE NINGUÉM e Ressaca do Silva. Não houve escrita nas tabelas de conteúdo `public.establishments` ou `public.events`.
+- Após o complemento, o seed passa a **67 eventos — 60 publicados e 7 pending_review** e **25 candidatos de estabelecimentos em draft**. A página pública de produção `/fim-de-semana` ainda exibe 27–29/11; a atualização da agenda permanece somente na PR/Preview, sem merge ou publicação em produção.
+- A validação CI/Preview deve ser conferida novamente no head que incluir este complemento; resultados do commit anterior não serão usados como prova.
