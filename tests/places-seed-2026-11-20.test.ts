@@ -66,7 +66,7 @@ describe('Candidatos de estabelecimentos 02/12/2026', () => {
     expect(poucasBoas?.type).toBe('Restaurante');
     expect(poucasBoas?.region).toBe('Brasilinha · Entorno');
     expect(poucasBoas?.address).toContain('73750-230');
-    expect(poucasBoas?.source?.url).toContain('cnpj.biz/58503243000122');
+    expect(poucasBoas?.source?.url).toContain('solutudo.com.br/empresas/go/planaltina-goias/restaurantes/cafe-bistro-poucas-e-boas-ltda-36643835');
     expect(poucasBoas?.publicationStatus).toBe('draft');
     expect(places.some((place) => ['london-music-bar-asa-sul', 'london-music-bar-aguas-claras', 'new-mercadito-bar-e-restaurante', 'minas-brasilia-tenis-clube', 'cais-do-lago', 'capsula-bar', 'a-casa-de-jorge-saan', 'anexo-bz', 'club-gastrobar-valparaiso', 'new-khoder-lounge-bar', 'abencoado-bar-asa-norte', 'saguari-gastro-house-samambaia', 'refugio-cozinha-e-bar-samambaia', 'externa-club-asa-sul', 'parada-eixo-cozinha-e-bar', 'biroska-restaurante-choperia-planaltina-go', 'bico-de-brasa-planaltina-go', 'la-casa-pizzaria-planaltina-go', 'churrasquinho-do-barbosinha-gama', 'escola-da-costela-park-way', 'dom-muster-cozinha-e-bar-samambaia', 'bar-toca-disco-cidade-ocidental', 'lassisi-pizzaria-planaltina-go', 'poucas-e-boas-restaurante-grill-planaltina-go'].includes(place.id))).toBe(false);
   });
