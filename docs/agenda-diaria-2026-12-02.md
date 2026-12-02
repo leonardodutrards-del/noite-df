@@ -5,7 +5,7 @@
 - Supabase consultado no início: **104 estabelecimentos publicados em 22 regiões**.
 - Antes do lote: **86/104** com check nos últimos 7 dias e **22/104** nas últimas 24 horas.
 - Lote concluído: **10 estabelecimentos** — cinco prioritários (Arena P10, Bar Stilo 10, Decky Bar, Telebar e Narguimania Show Bar) e cinco da fila geral mais antiga (Fogão Goiano, Bardot Music Bar, Fiel Bar e Distribuidora, SHOT Rock Bar e Birosca do Conic).
-- Foram gravados **11 checks operacionais** em `agenda_source_checks` (dois para SHOT Rock Bar, por fontes distintas). Após o lote: **91/104** com check nos últimos 7 dias, **32/104** nas últimas 24 horas e **13/104** pendentes de check recente. Totais: **458 data_sources / 851 agenda_source_checks**; 34 checks ocorreram nas últimas 24 horas.
+- Foram gravados **11 checks operacionais** em `agenda_source_checks` (dois para SHOT Rock Bar, por fontes distintas). No fechamento: **90/104** com check nos últimos 7 dias, **22/104** nas últimas 24 horas e **14/104** pendentes de check recente. Também foram registradas 10 fontes oficiais de eventos e 10 checks correspondentes. Totais: **468 data_sources / 861 agenda_source_checks**.
 - Não foi criada tabela ou alterado schema. Nenhuma linha de conteúdo foi inserida diretamente em `public.establishments` ou `public.events`; os checks operacionais foram registrados na trilha existente.
 - Próxima fila geral, respeitando a data do último check: Clube AQUA (Cidade Ocidental), Trends Pub (Gama), Brasileirinho Bar e Restaurante, Chopp Brasília Bier Sobradinho, Clube 27 Bar, Latinos Bar, Palorama Burguer — Quadra 8, Palorama Burguer — Sobradinho II, Bar do Assis e Bahrein Cozinha e Bar. Permanecem depois desses dez: Figueiredo Cozinha e Bar, Bar Godofredo, Circuito de Comitivas de Planaltina-GO e Outback Steakhouse — Conjunto Nacional.
 - Próximo rodízio prioritário: Complexo Fora do Eixo, Contexto Bar, Oscarito Brasília, Eita Lounge Bar e Oito Gastrobar.
@@ -68,7 +68,7 @@ Foram abertas **15 páginas no total** para validação detalhada (14 URLs únic
 
 **Revalidações:** Sábado Mágico de 05/12 permanece pendente pela sobreposição de horário/local com a divulgação da FeijoADA; a página oficial foi reaberta e confirma a programação, mas não resolve se é uma edição distinta. CURRAL foi reaberto inadvertidamente nesta rodada, sem alteração dos dados já registrados.
 
-**Supabase:** serão registradas 10 fontes oficiais de eventos e 10 checks em data_sources/agenda_source_checks. A tabela public.events permanece com 60 registros históricos (49 expired, 3 draft, 8 pending_review), zero eventos futuros e zero eventos futuros publicados; nenhum conteúdo foi inserido diretamente em public.events.
+**Supabase:** foram registradas 10 fontes oficiais de eventos e 10 checks em data_sources/agenda_source_checks. A tabela public.events permanece com 60 registros históricos (49 expired, 3 draft, 8 pending_review), zero eventos futuros e zero eventos futuros publicados; nenhum conteúdo foi inserido diretamente em public.events.
 
 ### Revalidados sem duplicação
 
