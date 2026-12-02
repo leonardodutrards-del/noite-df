@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { places } from '@/data/places';
 import { additionalPlacesNovember20 } from '@/data/seeds/places-2026-11-20';
 
-describe('Candidatos de estabelecimentos 30/11/2026', () => {
+describe('Candidatos de estabelecimentos 02/12/2026', () => {
   it('mantém os vinte e um candidatos como rascunho até revisão', () => {
-    expect(additionalPlacesNovember20).toHaveLength(22);
+    expect(additionalPlacesNovember20).toHaveLength(24);
     expect(additionalPlacesNovember20.map((place) => place.id)).toEqual([
       'london-music-bar-asa-sul',
       'london-music-bar-aguas-claras',
@@ -28,6 +28,8 @@ describe('Candidatos de estabelecimentos 30/11/2026', () => {
       'escola-da-costela-park-way',
       'dom-muster-cozinha-e-bar-samambaia',
       'bar-toca-disco-cidade-ocidental',
+      'lassisi-pizzaria-planaltina-go',
+      'poucas-e-boas-restaurante-grill-planaltina-go',
     ]);
     expect(additionalPlacesNovember20.every((place) => place.publicationStatus === 'draft')).toBe(true);
     const barbosinha = additionalPlacesNovember20.find((place) => place.id === 'churrasquinho-do-barbosinha-gama');
@@ -54,6 +56,18 @@ describe('Candidatos de estabelecimentos 30/11/2026', () => {
     expect(tocaDisco?.operatingHours?.sourceUrl).toContain('observatorioluziense.com.br');
     expect(tocaDisco?.publicationStatus).toBe('draft');
     expect(tocaDisco?.verified).toBe(false);
-    expect(places.some((place) => ['london-music-bar-asa-sul', 'london-music-bar-aguas-claras', 'new-mercadito-bar-e-restaurante', 'minas-brasilia-tenis-clube', 'cais-do-lago', 'capsula-bar', 'a-casa-de-jorge-saan', 'anexo-bz', 'club-gastrobar-valparaiso', 'new-khoder-lounge-bar', 'abencoado-bar-asa-norte', 'saguari-gastro-house-samambaia', 'refugio-cozinha-e-bar-samambaia', 'externa-club-asa-sul', 'parada-eixo-cozinha-e-bar', 'biroska-restaurante-choperia-planaltina-go', 'bico-de-brasa-planaltina-go', 'la-casa-pizzaria-planaltina-go', 'churrasquinho-do-barbosinha-gama', 'escola-da-costela-park-way', 'dom-muster-cozinha-e-bar-samambaia', 'bar-toca-disco-cidade-ocidental'].includes(place.id))).toBe(false);
+    const lassisi = additionalPlacesNovember20.find((place) => place.id === 'lassisi-pizzaria-planaltina-go');
+    expect(lassisi?.type).toBe('Restaurante');
+    expect(lassisi?.region).toBe('Brasilinha · Entorno');
+    expect(lassisi?.address).toContain('73752-103');
+    expect(lassisi?.source?.url).toContain('restaurantguru.com/LASSISI-PIZZARIA-Planaltina');
+    expect(lassisi?.publicationStatus).toBe('draft');
+    const poucasBoas = additionalPlacesNovember20.find((place) => place.id === 'poucas-e-boas-restaurante-grill-planaltina-go');
+    expect(poucasBoas?.type).toBe('Restaurante');
+    expect(poucasBoas?.region).toBe('Brasilinha · Entorno');
+    expect(poucasBoas?.address).toContain('73750-230');
+    expect(poucasBoas?.source?.url).toContain('cnpj.biz/58503243000122');
+    expect(poucasBoas?.publicationStatus).toBe('draft');
+    expect(places.some((place) => ['london-music-bar-asa-sul', 'london-music-bar-aguas-claras', 'new-mercadito-bar-e-restaurante', 'minas-brasilia-tenis-clube', 'cais-do-lago', 'capsula-bar', 'a-casa-de-jorge-saan', 'anexo-bz', 'club-gastrobar-valparaiso', 'new-khoder-lounge-bar', 'abencoado-bar-asa-norte', 'saguari-gastro-house-samambaia', 'refugio-cozinha-e-bar-samambaia', 'externa-club-asa-sul', 'parada-eixo-cozinha-e-bar', 'biroska-restaurante-choperia-planaltina-go', 'bico-de-brasa-planaltina-go', 'la-casa-pizzaria-planaltina-go', 'churrasquinho-do-barbosinha-gama', 'escola-da-costela-park-way', 'dom-muster-cozinha-e-bar-samambaia', 'bar-toca-disco-cidade-ocidental', 'lassisi-pizzaria-planaltina-go', 'poucas-e-boas-restaurante-grill-planaltina-go'].includes(place.id))).toBe(false);
   });
 });
