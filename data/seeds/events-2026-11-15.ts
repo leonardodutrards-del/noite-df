@@ -57,6 +57,13 @@ const shotgunSource = (url: string) => ({
   verifiedAt: '2026-11-15',
 });
 
+const shotgunSource02 = (url: string) => ({
+  kind: 'official' as const,
+  label: 'Shotgun — página oficial do evento ou agenda do estabelecimento',
+  url,
+  verifiedAt: '2026-12-02',
+});
+
 const ticianaSource = (url: string) => ({
   kind: 'official' as const,
   label: 'Ticiana Werner — agenda oficial de música ao vivo',
@@ -837,14 +844,14 @@ export const confirmedEventsNovember15: EventItem[] = [
     region: 'Asa Sul',
     dateLabel: 'Sexta-feira, 04/12/2026 · 22h–06h (05/12)',
     category: 'House / Deep House',
-    description: 'Primeiro Encontro de Atualização Civilizatória do LACRE, dedicado à house music, com Drama DJs — Jonnix + LUI.',
+    description: 'Primeiro Encontro de Atualização Civilizatória do LACRE, dedicado à house music, com gg limona, DJ Oblongui, DJ Ls2 e DRAMA DJS — Jonnix + LUI.',
     startsAt: '2026-12-04T22:00:00-03:00',
     endsAt: '2026-12-05T06:00:00-03:00',
     expiresAt: '2026-12-05T06:00:00-03:00',
     admissionNote: 'Valores e lotes disponíveis na página oficial da Shotgun.',
     sourceStatus: 'manual',
     publicationStatus: 'published',
-    source: shotgunSource('https://shotgun.live/pt-br/events/lacre-001'),
+    source: shotgunSource02('https://shotgun.live/pt-br/events/lacre-001'),
   },
   {
     id: 'garoto-circo-dancante-birosca-2026-12-05',
@@ -857,10 +864,10 @@ export const confirmedEventsNovember15: EventItem[] = [
     startsAt: '2026-12-05T23:00:00-03:00',
     endsAt: '2026-12-06T07:00:00-03:00',
     expiresAt: '2026-12-06T07:00:00-03:00',
-    admissionNote: 'Valores e lotes disponíveis na página oficial da Shotgun.',
+    admissionNote: 'Evento 18+; lista T gratuita até 00h conforme orientação do produtor, sujeita à lotação. Preço não aparece no conteúdo acessível.',
     sourceStatus: 'manual',
     publicationStatus: 'published',
-    source: shotgunSource('https://shotgun.live/pt-br/events/05-12-garoto-o-circo-dancante'),
+    source: shotgunSource02('https://shotgun.live/pt-br/events/05-12-garoto-o-circo-dancante'),
   },
   {
     id: 'conclave-furacao-2000-birosca-2026-12-11',
