@@ -711,7 +711,7 @@ export const additionalPlacesNovember20: Establishment[] = [
     mapsQuery: "L'Assisi Pizzaria, QA 03 MC Loja 01, Setor Leste, Planaltina de Goiás, GO, Brasil",
     source: {
       kind: 'external',
-      label: 'RestaurantGuru — ficha atualizada há 13 dias; endereço e atividade corroborados por cadastro empresarial ativo no CNPJ.biz',
+      label: 'RestaurantGuru — ficha atualizada há 6 dias, avaliação Google e endereço; Instagram citado na ficha, mas perfil direto não abriu',
       url: 'https://restaurantguru.com/LASSISI-PIZZARIA-Planaltina',
       verifiedAt: '2026-12-02',
     },
@@ -737,8 +737,8 @@ export const additionalPlacesNovember20: Establishment[] = [
     mapsQuery: 'Poucas e Boas Restaurante Grill, QC 03 MC Lote 25C, Setor Oeste, Planaltina de Goiás, GO, Brasil',
     source: {
       kind: 'external',
-      label: 'CNPJ.biz — registro empresarial ativo; endereço e atividade corroborados por Solutudo e Google Business',
-      url: 'https://cnpj.biz/58503243000122',
+      label: 'Solutudo — cadastro com CNPJ ativo, atividade de restaurante e endereço; Google Business também lista o estabelecimento',
+      url: 'https://www.solutudo.com.br/empresas/go/planaltina-goias/restaurantes/cafe-bistro-poucas-e-boas-ltda-36643835',
       verifiedAt: '2026-12-02',
     },
     verified: false,
