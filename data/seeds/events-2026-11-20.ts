@@ -79,13 +79,6 @@ const symplaSource02 = (url: string) => ({
   verifiedAt: '2026-12-02',
 });
 
-const shotgunSource02 = (url: string) => ({
-  kind: 'official' as const,
-  label: 'Shotgun — página oficial do organizador',
-  url,
-  verifiedAt: '2026-12-02',
-});
-
 const pagTicketsSource02 = (url: string) => ({
   kind: 'official' as const,
   label: 'PagTickets — página oficial do Vikings Pub',
@@ -970,22 +963,6 @@ export const confirmedEventsNovember20: EventItem[] = [
     source: pagTicketsSource02('https://vikingspubbrasilia.pagtickets.com.br/0312-quinta-banda-lavi-o-bando__27673/'),
   },
   {
-    id: 'lacre-001-birosca-conic-2026-12-04',
-    title: 'Lacre 001',
-    place: 'Birosca do Conic Pub',
-    region: 'Asa Sul',
-    dateLabel: 'Sexta-feira, 04/12/2026 · 22h–06h (05/12)',
-    category: 'House / Música Eletrônica',
-    description: 'LACRE apresenta o EAC Nº 001 na Birosca do Conic, com house music e line-up de gg limona, DJ Oblongui, DJ Ls2 e DRAMA DJS — Jonnix + LUI.',
-    startsAt: '2026-12-04T22:00:00-03:00',
-    endsAt: '2026-12-05T06:00:00-03:00',
-    expiresAt: '2026-12-05T06:00:00-03:00',
-    admissionNote: 'Valores de ingresso não aparecem no conteúdo acessível da página oficial.',
-    sourceStatus: 'manual',
-    publicationStatus: 'published',
-    source: shotgunSource02('https://shtgn.live/pt-pt/events/lacre-001'),
-  },
-  {
     id: 'vikings-pub-dz6-lado-hostil-2026-12-05',
     title: 'DZ6 Charlie Brown Jr. + Lado Hostil | Vikings Pub',
     place: 'Vikings Pub Brasília',
@@ -1000,22 +977,6 @@ export const confirmedEventsNovember20: EventItem[] = [
     sourceStatus: 'manual',
     publicationStatus: 'published',
     source: pagTicketsSource02('https://vikingspubbrasilia.pagtickets.com.br/0512-sabado-dz6-charlie-brown-jr-lado-hostil__27672/'),
-  },
-  {
-    id: 'garoto-circo-dancante-birosca-conic-2026-12-05',
-    title: 'Garoto: O Circo Dançante',
-    place: 'Birosca do Conic Pub',
-    region: 'Asa Sul',
-    dateLabel: 'Sábado, 05/12/2026 · 23h–07h (06/12)',
-    category: 'Festa / DJs / Performances',
-    description: 'Última edição Garoto do ano, com DJs, shows, performances circenses, pistas Tribal e Pop, pipoca, algodão-doce e decoração temática.',
-    startsAt: '2026-12-05T23:00:00-03:00',
-    endsAt: '2026-12-06T07:00:00-03:00',
-    expiresAt: '2026-12-06T07:00:00-03:00',
-    admissionNote: 'Evento 18+; lista T gratuita até 00h conforme orientação do produtor, sujeita à lotação. Preço não aparece no conteúdo acessível.',
-    sourceStatus: 'manual',
-    publicationStatus: 'published',
-    source: shotgunSource02('https://shotgun.live/pt-br/events/05-12-garoto-o-circo-dancante'),
   },
   {
     id: 'pedro-selva-welcome-to-the-jungle-london-2026-12-05',
