@@ -61,4 +61,27 @@ describe('Agenda local verificada com Supabase ativo', () => {
     const toma = agenda.find((event) => event.id === 'festa-toma-contexto-2026-11-21');
     expect(toma?.endsAt).toBe('2026-11-22T06:00:00-03:00');
   });
+
+  it('inclui a agenda musical oficial do Ticiana de 07 a 12/12 no caminho usado em produção', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-07T08:00:00-03:00'));
+
+    const agenda = await getPublicAgenda();
+    const expectedIds = [
+      'ticiana-breno-2026-12-07',
+      'ticiana-will-oliver-2026-12-08',
+      'ticiana-rosana-brown-2026-12-09',
+      'ticiana-bee-2026-12-10',
+      'ticiana-marri-2026-12-11',
+      'ticiana-daniel-valadao-2026-12-12',
+    ];
+
+    for (const id of expectedIds) {
+      expect(agenda.some((event) => event.id === id)).toBe(true);
+    }
+
+    const saturday = agenda.find((event) => event.id === 'ticiana-daniel-valadao-2026-12-12');
+    expect(saturday?.startsAt).toBe('2026-12-12T19:30:00-03:00');
+    expect(saturday?.endsAt).toBe('2026-12-12T23:00:00-03:00');
+  });
 });
