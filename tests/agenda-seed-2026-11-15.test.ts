@@ -12,8 +12,8 @@ afterEach(() => vi.useRealTimers());
 
 describe('Agenda diária 16/11/2026–16/01/2027', () => {
   it('contains 74 future-dated events with official sources and unique ids', () => {
-    expect(confirmedEventsNovember15).toHaveLength(74);
-    expect(new Set(confirmedEventsNovember15.map((event) => event.id)).size).toBe(74);
+    expect(confirmedEventsNovember15).toHaveLength(80);
+    expect(new Set(confirmedEventsNovember15.map((event) => event.id)).size).toBe(80);
 
     for (const event of confirmedEventsNovember15) {
       expect(event.startsAt).toBeTruthy();
@@ -21,9 +21,27 @@ describe('Agenda diária 16/11/2026–16/01/2027', () => {
       if (event.endsAt) expect(event.expiresAt).toBe(event.endsAt);
       expect(event.source?.kind).toBe('official');
       expect(event.source?.url).toMatch(/^https:\/\//);
-      expect(['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-23', '2026-12-02']).toContain(event.source?.verifiedAt);
+      expect(['2026-11-15', '2026-11-16', '2026-11-17', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-23', '2026-12-02', '2026-12-07']).toContain(event.source?.verifiedAt);
       expect(new Date(event.startsAt!).getTime()).toBeGreaterThanOrEqual(new Date('2026-11-16T00:00:00-03:00').getTime());
       expect(event.publicationStatus).toBe('published');
+    }
+
+    const ticianaWeek = [
+      { id: 'ticiana-breno-2026-12-07', startsAt: '2026-12-07T19:30:00-03:00', title: 'Música ao vivo — Breno' },
+      { id: 'ticiana-will-oliver-2026-12-08', startsAt: '2026-12-08T19:30:00-03:00', title: 'Música ao vivo — Will Oliver' },
+      { id: 'ticiana-rosana-brown-2026-12-09', startsAt: '2026-12-09T19:30:00-03:00', title: 'Música ao vivo — Rosana Brown' },
+      { id: 'ticiana-bee-2026-12-10', startsAt: '2026-12-10T19:30:00-03:00', title: 'Música ao vivo — Bee' },
+      { id: 'ticiana-marri-2026-12-11', startsAt: '2026-12-11T19:30:00-03:00', title: 'Música ao vivo — Marrí' },
+      { id: 'ticiana-daniel-valadao-2026-12-12', startsAt: '2026-12-12T19:30:00-03:00', title: 'Música ao vivo — Daniel Valadão' },
+    ] as const;
+
+    for (const expected of ticianaWeek) {
+      const event = confirmedEventsNovember15.find((item) => item.id === expected.id);
+      expect(event?.title).toBe(expected.title);
+      expect(event?.startsAt).toBe(expected.startsAt);
+      expect(event?.endsAt).toBe(expected.startsAt.replace('19:30:00', '23:00:00'));
+      expect(event?.source?.url).toBe('https://www.ticianawerner.com.br/musica.php');
+      expect(event?.source?.verifiedAt).toBe('2026-12-07');
     }
   });
 
