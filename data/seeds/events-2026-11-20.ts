@@ -1038,7 +1038,7 @@ export const confirmedEventsNovember20: EventItem[] = [
     admissionNote: 'Evento 18+; couvert artístico obrigatório para ingressos VIP. Valor não aparece no conteúdo acessível.',
     sourceStatus: 'manual',
     publicationStatus: 'published',
-    source: symplaSource02('https://www.sympla.com.br/evento/forro-na-varanda-08-12-varanda-do-contexto/3667151'),
+    source: symplaSource08('https://www.sympla.com.br/evento/forro-na-varanda-08-12-varanda-do-contexto/3667151'),
   },
   {
     id: 'vikings-pub-venosa-the-reds-2026-12-11',
