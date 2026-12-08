@@ -23,7 +23,7 @@ Fuso: America/Sao_Paulo. Execução de terça-feira. Limite de dez estabelecimen
 Instagram: nenhuma página de Instagram foi aberta nesta rodada. A base tem 30 URLs distintas de Instagram preenchidas. Nos registros de fonte associados, o último estado agregado é 25 error, 6 blocked e 2 sem check; isso não autoriza classificar perfis como privados ou inexistentes.
 
 ## Eventos confirmados — páginas oficiais Sympla
-Sete eventos futuros foram confirmados, com data, horário e local:
+Sete eventos futuros foram confirmados e adicionados ao seed canônico, com data, horário e local:
 - 09/12, 18h–02h — Surra de Modão + Cardápio em Dobro, Contexto Bar, Setor de Clubes Sul; Juliana Fer; promoção em combos, petiscos e drinks das 18h às 21h. https://www.sympla.com.br/evento/surra-de-modao-cardapio-em-dobro-09-12-varanda-do-contexto/3665923
 - 10/12, 18h–04h — We The Funk + Aaron Modesto, Contexto Bar. https://www.sympla.com.br/evento/we-the-funk-10-12-varanda-do-contexto-o-funk-e-nosso/3667163
 - 10/12, 21h–02h — Quintas Intenções | Wine Sessions, Oscarito/SIG; Amaral 2k, DJ Mafra e Bloco Eduardo e Mônica; R$ 40 antecipado / R$ 50 na hora. https://www.sympla.com.br/evento/quintas-intencoes-no-oscarito/3677455
@@ -35,9 +35,8 @@ Sete eventos futuros foram confirmados, com data, horário e local:
 Forró na Varanda (08/12, 18h–01h) já está no seed da PR #163 e foi revalidado sem duplicação. TEMPORIUM no UK Music Hall também já estava registrado. A tabela public.events segue sem eventos futuros; nenhum evento foi gravado diretamente nela.
 
 ## GitHub e publicação
-- PR #163 permanece aberta em draft, head conhecido antes desta execução: 6294e8e24f9d193fadc2c992c60b876283f053fb.
-- A tentativa de atualizar seed/testes encontrou falha de transporte do conector GitHub; a leitura posterior confirmou que o branch permaneceu inalterado. Portanto, os sete eventos acima estão confirmados em pesquisa, mas **ainda não foram preparados no seed/PR**.
-- Sem merge, deploy de produção, postagens sociais ou contato com estabelecimentos.
+- PR #163 foi reutilizada e atualizada em draft. Os sete eventos acima foram adicionados a `data/seeds/events-2026-11-20.ts`; os testes do seed e do fallback público foram atualizados para 74 registros (67 publicados e 7 pendentes). Os três novos estabelecimentos também foram adicionados ao seed de locais como drafts, totalizando 28 candidatos.
+- Head final do ciclo de alterações: `ef2109932b872a6cc12f39e50a20541d7f21793c`. O CI do GitHub não retornou workflow para este head; o Preview Vercel deve ser aguardado e ainda não foi validado. Sem merge, deploy de produção, postagens sociais ou contato com estabelecimentos.
 
 ## Continuidade
 - Checkpoint durável: dez verificações de fonte no Supabase.
