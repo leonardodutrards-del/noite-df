@@ -506,6 +506,7 @@ describe('Agenda diária 02/12/2026', () => {
     expect(forro08?.endsAt).toBe('2026-12-09T01:00:00-03:00');
     expect(forro08?.place).toBe('Contexto Bar e Restaurante');
     expect(forro08?.source?.url).toContain('3667151');
+    expect(forro08?.source?.verifiedAt).toBe('2026-12-08');
 
     const vikings11 = agenda.find((event) => event.id === 'vikings-pub-venosa-the-reds-2026-12-11');
     expect(vikings11?.startsAt).toBe('2026-12-11T18:00:00-03:00');
