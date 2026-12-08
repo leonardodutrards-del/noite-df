@@ -42,3 +42,12 @@ Forró na Varanda (08/12, 18h–01h) já está no seed da PR #163 e foi revalida
 ## Continuidade
 - Checkpoint durável: dez verificações de fonte no Supabase.
 - Próxima rodada: continuar a fila pelos estabelecimentos mais antigos sem check, sem repetir o lote de hoje, e revalidar cinco prioritários em rodízio. Auditoria integral permanece pendente.
+
+
+## Descoberta de novos estabelecimentos — Planaltina-GO e Luziânia
+Deduplicação por nome, slug, endereço e telefone no Supabase e nos seeds atuais não encontrou correspondências para os três candidatos. Foram preparados como **drafts** em `data/seeds/places-2026-11-20.ts`, sem publicação:
+- **Prosa Gastrobar** — Quadra 17, MR 04, Lote 17, Loja 02, Setor Norte, Planaltina-GO; telefone (61) 99571-2043. Brasilinha Digital informa atualização em 04/12/2026 e horários de segunda a sexta 10h30–23h, sábado 10h30–15h. A página direta não abriu, então permanece draft para revisão.
+- **Espetaria do Leitão** — Rua Padre Domingos, Qd. 34, Lt. 1B, Centro, Luziânia-GO; (61) 99807-9453. Descubra Luziânia e Restaurant Guru corroboram identidade, endereço, telefone e horário; registro empresarial ativo também localizado.
+- **Cabana Bar e Petiscaria** — Rua Dr. João Teixeira, 645, Qd. 72, Lt. 24, Loja 01, Centro, Luziânia-GO; (61) 98546-3026. Restaurant Guru e Waze corroboram ficha/localização; registro empresarial ativo localizado. Mantido draft por depender de revisão cadastral final.
+- **Espaço do Cowboy** não foi incluído: diretório local sugere operação, mas consulta cadastral pública indica situação inapta desde 05/06/2026; conflito exige revisão.
+- **Caverna Drinks**, **Forneria D'oro** e **Mió Restaurante, Sushi e Bar** já estavam em draft e não foram duplicados.
