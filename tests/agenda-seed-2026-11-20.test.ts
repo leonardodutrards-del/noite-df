@@ -10,13 +10,25 @@ afterEach(() => vi.useRealTimers());
 
 describe('Agenda diária 02/12/2026', () => {
   it('registra 60 eventos publicáveis e sete eventos pendentes de revisão', () => {
-    expect(confirmedEventsNovember20).toHaveLength(67);
-    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(67);
+    expect(confirmedEventsNovember20).toHaveLength(74);
+    expect(new Set(confirmedEventsNovember20.map((event) => event.id)).size).toBe(74);
 
     const publishedEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'published');
     const pendingEvents = confirmedEventsNovember20.filter((event) => event.publicationStatus === 'pending_review');
-    expect(publishedEvents).toHaveLength(60);
+    expect(publishedEvents).toHaveLength(67);
     expect(pendingEvents.map((event) => event.id)).toEqual(['sabado-magico-contexto-2026-11-28', 'tchau-e-benca-complexo-fora-do-eixo-2026-11-27', 'vintage-culture-brasilia-2026-12-11', 'sabado-magico-contexto-2026-12-05', 'we-the-funk-contexto-2026-12-03', 'pagode-do-gb-good-smoke-2026-12-04', 'ninguem-de-ninguem-eclipse-luziania-2026-12-05']);
+
+
+    const newIds = ["surra-de-modao-contexto-2026-12-09","we-the-funk-contexto-2026-12-10","quintas-intencoes-oscarito-2026-12-10","deu-mo-love-contexto-2026-12-11","sextanejada-oscarito-2026-12-11","hoje-pode-complexo-2026-12-11","boteco-cpx-thauane-complexo-2026-12-12"];
+    for (const id of newIds) {
+      const event = confirmedEventsNovember20.find((item) => item.id === id);
+      expect(event?.publicationStatus).toBe('published');
+      expect(event?.source?.verifiedAt).toBe('2026-12-08');
+    }
+    expect(confirmedEventsNovember20.find((event) => event.id === 'surra-de-modao-contexto-2026-12-09')?.startsAt).toBe('2026-12-09T18:00:00-03:00');
+    expect(confirmedEventsNovember20.find((event) => event.id === 'quintas-intencoes-oscarito-2026-12-10')?.endsAt).toBe('2026-12-11T02:00:00-03:00');
+    expect(confirmedEventsNovember20.find((event) => event.id === 'sextanejada-oscarito-2026-12-11')?.description).toContain('Surra de Modão');
+    expect(confirmedEventsNovember20.find((event) => event.id === 'boteco-cpx-thauane-complexo-2026-12-12')?.startsAt).toBe('2026-12-12T21:00:00-03:00');
 
     const eclipseEvent = confirmedEventsNovember20.find((event) => event.id === 'ninguem-de-ninguem-eclipse-luziania-2026-12-05');
     expect(eclipseEvent?.startsAt).toBe('2026-12-05T22:00:00-03:00');
