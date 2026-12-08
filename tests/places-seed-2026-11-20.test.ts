@@ -4,7 +4,7 @@ import { additionalPlacesNovember20 } from '@/data/seeds/places-2026-11-20';
 
 describe('Candidatos de estabelecimentos 02/12/2026', () => {
   it('mantém os vinte e cinco candidatos como rascunho até revisão', () => {
-    expect(additionalPlacesNovember20).toHaveLength(25);
+    expect(additionalPlacesNovember20).toHaveLength(28);
     expect(additionalPlacesNovember20.map((place) => place.id)).toEqual([
       'london-music-bar-asa-sul',
       'london-music-bar-aguas-claras',
@@ -31,7 +31,35 @@ describe('Candidatos de estabelecimentos 02/12/2026', () => {
       'lassisi-pizzaria-planaltina-go',
       'poucas-e-boas-restaurante-grill-planaltina-go',
       'eclipse-lounge-bar-luziania',
+      'prosa-gastrobar-planaltina-go',
+      'espetaria-do-leitao-luziania',
+      'cabana-bar-petiscaria-luziania',
     ]);
+
+    const prosa = additionalPlacesNovember20.find((place) => place.id === 'prosa-gastrobar-planaltina-go');
+    expect(prosa?.type).toBe('Gastrobar');
+    expect(prosa?.region).toBe('Brasilinha · Entorno');
+    expect(prosa?.address).toContain('Quadra 17, MR 04');
+    expect(prosa?.businessContact?.phone).toBe('+55 61 99571-2043');
+    expect(prosa?.source?.verifiedAt).toBe('2026-12-08');
+    expect(prosa?.publicationStatus).toBe('draft');
+
+    const espetaria = additionalPlacesNovember20.find((place) => place.id === 'espetaria-do-leitao-luziania');
+    expect(espetaria?.type).toBe('Restaurante');
+    expect(espetaria?.region).toBe('Luziânia · Entorno');
+    expect(espetaria?.address).toContain('Rua Padre Domingos');
+    expect(espetaria?.businessContact?.phone).toBe('+55 61 99807-9453');
+    expect(espetaria?.source?.url).toContain('observatorioluziense.com.br');
+    expect(espetaria?.publicationStatus).toBe('draft');
+
+    const cabana = additionalPlacesNovember20.find((place) => place.id === 'cabana-bar-petiscaria-luziania');
+    expect(cabana?.type).toBe('Bar');
+    expect(cabana?.region).toBe('Luziânia · Entorno');
+    expect(cabana?.address).toContain('Rua Dr. João Teixeira, 645');
+    expect(cabana?.businessContact?.phone).toBe('+55 61 98546-3026');
+    expect(cabana?.source?.url).toContain('restaurantguru.com');
+    expect(cabana?.publicationStatus).toBe('draft');
+
     expect(additionalPlacesNovember20.every((place) => place.publicationStatus === 'draft')).toBe(true);
     const barbosinha = additionalPlacesNovember20.find((place) => place.id === 'churrasquinho-do-barbosinha-gama');
     expect(barbosinha?.region).toBe('Gama');
@@ -78,6 +106,6 @@ describe('Candidatos de estabelecimentos 02/12/2026', () => {
     expect(eclipse?.publicationStatus).toBe('draft');
     expect(eclipse?.verified).toBe(false);
 
-    expect(places.some((place) => ['london-music-bar-asa-sul', 'london-music-bar-aguas-claras', 'new-mercadito-bar-e-restaurante', 'minas-brasilia-tenis-clube', 'cais-do-lago', 'capsula-bar', 'a-casa-de-jorge-saan', 'anexo-bz', 'club-gastrobar-valparaiso', 'new-khoder-lounge-bar', 'abencoado-bar-asa-norte', 'saguari-gastro-house-samambaia', 'refugio-cozinha-e-bar-samambaia', 'externa-club-asa-sul', 'parada-eixo-cozinha-e-bar', 'biroska-restaurante-choperia-planaltina-go', 'bico-de-brasa-planaltina-go', 'la-casa-pizzaria-planaltina-go', 'churrasquinho-do-barbosinha-gama', 'escola-da-costela-park-way', 'dom-muster-cozinha-e-bar-samambaia', 'bar-toca-disco-cidade-ocidental', 'lassisi-pizzaria-planaltina-go', 'poucas-e-boas-restaurante-grill-planaltina-go', 'eclipse-lounge-bar-luziania'].includes(place.id))).toBe(false);
+    expect(places.some((place) => ['london-music-bar-asa-sul', 'london-music-bar-aguas-claras', 'new-mercadito-bar-e-restaurante', 'minas-brasilia-tenis-clube', 'cais-do-lago', 'capsula-bar', 'a-casa-de-jorge-saan', 'anexo-bz', 'club-gastrobar-valparaiso', 'new-khoder-lounge-bar', 'abencoado-bar-asa-norte', 'saguari-gastro-house-samambaia', 'refugio-cozinha-e-bar-samambaia', 'externa-club-asa-sul', 'parada-eixo-cozinha-e-bar', 'biroska-restaurante-choperia-planaltina-go', 'bico-de-brasa-planaltina-go', 'la-casa-pizzaria-planaltina-go', 'churrasquinho-do-barbosinha-gama', 'escola-da-costela-park-way', 'dom-muster-cozinha-e-bar-samambaia', 'bar-toca-disco-cidade-ocidental', 'lassisi-pizzaria-planaltina-go', 'poucas-e-boas-restaurante-grill-planaltina-go', 'eclipse-lounge-bar-luziania', 'prosa-gastrobar-planaltina-go', 'espetaria-do-leitao-luziania', 'cabana-bar-petiscaria-luziania'].includes(place.id))).toBe(false);
   });
 });
