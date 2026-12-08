@@ -72,6 +72,13 @@ const symplaSource01 = (url: string) => ({
   verifiedAt: '2026-12-01',
 });
 
+const symplaSource08 = (url: string) => ({
+  kind: 'official' as const,
+  label: 'Sympla — página oficial do evento',
+  url,
+  verifiedAt: '2026-12-08',
+});
+
 const symplaSource02 = (url: string) => ({
   kind: 'official' as const,
   label: 'Sympla — página oficial do evento',
@@ -1211,6 +1218,78 @@ export const confirmedEventsNovember20: EventItem[] = [
     sourceStatus: 'manual',
     publicationStatus: 'pending_review',
     source: symplaSource02('https://www.sympla.com.br/evento/ninguem-e-de-ninguem-2-edicao/3657735'),
+  },
+
+
+  {
+    id: 'surra-de-modao-contexto-2026-12-09', title: 'Surra de Modão + Cardápio em Dobro | 09.12',
+    place: 'Contexto Bar e Restaurante', region: 'Setor de Clubes Sul',
+    dateLabel: 'Quarta-feira, 09/12/2026 · 18h–02h (10/12)', category: 'Sertanejo / Modão',
+    description: 'Surra de Modão com Juliana Fer; promoção de combos, petiscos e drinks em dobro das 18h às 21h.',
+    startsAt: '2026-12-09T18:00:00-03:00', endsAt: '2026-12-10T02:00:00-03:00', expiresAt: '2026-12-10T02:00:00-03:00',
+    admissionNote: 'Evento 18+; couvert artístico obrigatório para ingressos VIP. Valor não indicado na página acessível.',
+    sourceStatus: 'manual', publicationStatus: 'published',
+    source: symplaSource08('https://www.sympla.com.br/evento/surra-de-modao-cardapio-em-dobro-09-12-varanda-do-contexto/3665923'),
+  },
+  {
+    id: 'we-the-funk-contexto-2026-12-10', title: 'We The Funk + Aaron Modesto | 10.12',
+    place: 'Contexto Bar e Restaurante', region: 'Setor de Clubes Sul',
+    dateLabel: 'Quinta-feira, 10/12/2026 · 18h–04h (11/12)', category: 'Funk',
+    description: 'Edição We The Funk com Aaron Modesto na Varanda do Contexto.',
+    startsAt: '2026-12-10T18:00:00-03:00', endsAt: '2026-12-11T04:00:00-03:00', expiresAt: '2026-12-11T04:00:00-03:00',
+    admissionNote: 'Evento 18+; couvert artístico obrigatório para ingressos VIP. Valor não indicado na página acessível.',
+    sourceStatus: 'manual', publicationStatus: 'published',
+    source: symplaSource08('https://www.sympla.com.br/evento/we-the-funk-10-12-varanda-do-contexto-o-funk-e-nosso/3667163'),
+  },
+  {
+    id: 'quintas-intencoes-oscarito-2026-12-10', title: 'Quintas Intenções | Wine Sessions',
+    place: 'Oscarito Brasília', region: 'SIG',
+    dateLabel: 'Quinta-feira, 10/12/2026 · 21h–02h (11/12)', category: 'Jazz / Brasilidades / Pop Rock',
+    description: 'Estreia da temporada Wine Sessions com Amaral 2k, DJ Mafra e Bloco Eduardo e Mônica.',
+    startsAt: '2026-12-10T21:00:00-03:00', endsAt: '2026-12-11T02:00:00-03:00', expiresAt: '2026-12-11T02:00:00-03:00',
+    admissionNote: 'Ingressos antecipados R$ 40; na hora R$ 50. Evento 18+.',
+    sourceStatus: 'manual', publicationStatus: 'published',
+    source: symplaSource08('https://www.sympla.com.br/evento/quintas-intencoes-no-oscarito/3677455'),
+  },
+  {
+    id: 'deu-mo-love-contexto-2026-12-11', title: 'Deu Mó Love | 11.12 | Varanda do Contexto',
+    place: 'Contexto Bar e Restaurante', region: 'Setor de Clubes Sul',
+    dateLabel: 'Sexta-feira, 11/12/2026 · 18h–04h (12/12)', category: 'Pagode / Funk',
+    description: 'Grupo Doze Por Oito no pagode e DJs residentes no funk.',
+    startsAt: '2026-12-11T18:00:00-03:00', endsAt: '2026-12-12T04:00:00-03:00', expiresAt: '2026-12-12T04:00:00-03:00',
+    admissionNote: 'Evento 18+; couvert artístico obrigatório para ingressos VIP. Valor não indicado na página acessível.',
+    sourceStatus: 'manual', publicationStatus: 'published',
+    source: symplaSource08('https://www.sympla.com.br/evento/deu-mo-love-11-12-varanda-do-contexto/3665666'),
+  },
+  {
+    id: 'sextanejada-oscarito-2026-12-11', title: 'Sextanejada no Oscarito',
+    place: 'Oscarito Brasília', region: 'SIG',
+    dateLabel: 'Sexta-feira, 11/12/2026 · 19h–02h (12/12)', category: 'Sertanejo / Modão',
+    description: 'DJ MJay, Trio Sertanejada e show de Surra de Modão.',
+    startsAt: '2026-12-11T19:00:00-03:00', endsAt: '2026-12-12T02:00:00-03:00', expiresAt: '2026-12-12T02:00:00-03:00',
+    admissionNote: 'Taxa de conveniência antecipada R$ 20 até 21h; após 21h, complemento na bilheteria conforme ingresso vigente. Evento 18+.',
+    sourceStatus: 'manual', publicationStatus: 'published',
+    source: symplaSource08('https://www.sympla.com.br/evento/sextanejada-no-oscarito/3677432'),
+  },
+  {
+    id: 'hoje-pode-complexo-2026-12-11', title: 'Hoje Pode | Complexo Fora do Eixo',
+    place: 'Complexo Fora do Eixo', region: 'SAAN',
+    dateLabel: 'Sexta-feira, 11/12/2026 · 21h–05h (12/12)', category: 'Sertanejo / Funk',
+    description: 'Felipe Nunes e DJs em noite de sertanejo e funk no Complexo Fora do Eixo.',
+    startsAt: '2026-12-11T21:00:00-03:00', endsAt: '2026-12-12T05:00:00-03:00', expiresAt: '2026-12-12T05:00:00-03:00',
+    admissionNote: 'Evento 18+; preço não indicado na página acessível.',
+    sourceStatus: 'manual', publicationStatus: 'published',
+    source: symplaSource08('https://www.sympla.com.br/evento/hoje-pode-11-de-dezembro/3664483'),
+  },
+  {
+    id: 'boteco-cpx-thauane-complexo-2026-12-12', title: 'Boteco do CPX convida Thauane',
+    place: 'Complexo Fora do Eixo', region: 'SAAN',
+    dateLabel: 'Sábado, 12/12/2026 · 21h–05h (13/12)', category: 'Sertanejo',
+    description: 'Thauane com DJs Pedro, Matteo e Valério no Boteco do CPX.',
+    startsAt: '2026-12-12T21:00:00-03:00', endsAt: '2026-12-13T05:00:00-03:00', expiresAt: '2026-12-13T05:00:00-03:00',
+    admissionNote: 'Evento 18+; preço não indicado na página acessível.',
+    sourceStatus: 'manual', publicationStatus: 'published',
+    source: symplaSource08('https://www.sympla.com.br/evento/boteco-do-cpx-convida-thauane-12-de-dezembro/3672834'),
   },
 
 ];
