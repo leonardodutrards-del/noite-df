@@ -55,6 +55,14 @@ describe('Agenda local verificada com Supabase ativo', () => {
     expect(samambar?.endsAt).toBe('2027-01-01T06:00:00-03:00');
     expect(samambar?.source?.url).toContain('3652554');
 
+    expect(agenda.some((event) => event.id === 'surra-de-modao-contexto-2026-12-09')).toBe(true);
+    expect(agenda.some((event) => event.id === 'we-the-funk-contexto-2026-12-10')).toBe(true);
+    expect(agenda.some((event) => event.id === 'quintas-intencoes-oscarito-2026-12-10')).toBe(true);
+    expect(agenda.some((event) => event.id === 'deu-mo-love-contexto-2026-12-11')).toBe(true);
+    expect(agenda.some((event) => event.id === 'sextanejada-oscarito-2026-12-11')).toBe(true);
+    expect(agenda.some((event) => event.id === 'hoje-pode-complexo-2026-12-11')).toBe(true);
+    expect(agenda.some((event) => event.id === 'boteco-cpx-thauane-complexo-2026-12-12')).toBe(true);
+
     const sertanejada = agenda.find((event) => event.id === 'surra-de-modao-contexto-2026-11-18');
     expect(sertanejada?.title).toBe('A Sertajenada convida + Cardápio em Dobro');
 
