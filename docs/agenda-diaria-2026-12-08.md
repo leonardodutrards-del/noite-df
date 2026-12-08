@@ -36,7 +36,7 @@ Forró na Varanda (08/12, 18h–01h) já está no seed da PR #163 e foi revalida
 
 ## GitHub e publicação
 - PR #163 foi reutilizada e atualizada em draft. Os sete eventos acima foram adicionados a `data/seeds/events-2026-11-20.ts`; os testes do seed e do fallback público foram atualizados para 74 registros (67 publicados e 7 pendentes). Os três novos estabelecimentos também foram adicionados ao seed de locais como drafts, totalizando 28 candidatos.
-- Head final do ciclo de alterações: `ef2109932b872a6cc12f39e50a20541d7f21793c`. O CI do GitHub não retornou workflow para este head; o Preview Vercel deve ser aguardado e ainda não foi validado. Sem merge, deploy de produção, postagens sociais ou contato com estabelecimentos.
+- O head final está registrado na PR #163. O CI do GitHub não retornou workflow para o commit mais recente; o Preview Vercel permanece aguardando fila e ainda não foi validado. Sem merge, deploy de produção, postagens sociais ou contato com estabelecimentos.
 
 ## Continuidade
 - Checkpoint durável: dez verificações de fonte no Supabase.
