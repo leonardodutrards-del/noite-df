@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { places } from '@/data/places';
 import { additionalPlacesNovember20 } from '@/data/seeds/places-2026-11-20';
 
-describe('Candidatos de estabelecimentos 02/12/2026', () => {
-  it('mantém os vinte e cinco candidatos como rascunho até revisão', () => {
+describe('Candidatos de estabelecimentos 08/12/2026', () => {
+  it('mantém os vinte e oito candidatos como rascunho até revisão', () => {
     expect(additionalPlacesNovember20).toHaveLength(28);
     expect(additionalPlacesNovember20.map((place) => place.id)).toEqual([
       'london-music-bar-asa-sul',
