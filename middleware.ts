@@ -121,6 +121,16 @@ async function refreshSupabaseSession(request: NextRequest): Promise<NextRespons
 
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
+
+  // Endereços públicos esperados que antes davam 404. O mapa vive na home
+  // (seção #mapa do SmartMap) e a agenda de eventos em /agenda-semanal;
+  // redirect permanente evita páginas duplicadas e preserva a query.
+  if (path === '/mapa' || path === '/eventos') {
+    const destination = new URL(path === '/mapa' ? '/' : '/agenda-semanal', request.url);
+    destination.search = request.nextUrl.search;
+    if (path === '/mapa') destination.hash = 'mapa';
+    return applySecurityHeaders(NextResponse.redirect(destination, 308));
+  }
   const refreshedResponse = await refreshSupabaseSession(request).catch(() => null);
   const sessionCookie = request.cookies.get(SESSION_COOKIE_NAME);
 

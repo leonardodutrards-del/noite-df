@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseSendPasswordReset } from '@/lib/supabase-auth';
+import { checkAuthRateLimit, requestIp } from '@/lib/security-rate-limit';
 
 export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => ({}));
@@ -7,6 +8,23 @@ export async function POST(request: NextRequest) {
 
   if (!email || !email.includes('@')) {
     return NextResponse.json({ error: 'E-mail inválido.' }, { status: 400 });
+  }
+
+  // Mesmo limitador persistido (RPC no Supabase) do login/reenvio, em balde
+  // próprio e no limite do reenvio de e-mail (3/15 min por IP+e-mail).
+  // Falha do limitador fecha a porta; a resposta não diz se o e-mail existe.
+  const allowed = await checkAuthRateLimit({
+    ip: requestIp(request.headers),
+    email,
+    limit: 3,
+    windowSeconds: 15 * 60,
+    scope: 'password-reset',
+  }).catch(() => false);
+  if (!allowed) {
+    return NextResponse.json(
+      { message: 'Muitas solicitações em pouco tempo. Aguarde antes de pedir outro link.' },
+      { status: 429 }
+    );
   }
 
   try {

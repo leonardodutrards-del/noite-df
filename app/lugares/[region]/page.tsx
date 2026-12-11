@@ -13,9 +13,10 @@ interface RegionPageProps {
   params: Promise<{ region: string }>;
 }
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || 'https://www.noitedf.com.br';
+const appUrl = canonicalAppUrl();
 
 export const dynamic = 'force-dynamic';
+import { canonicalAppUrl } from '@/lib/app-url';
 
 export async function generateMetadata({ params }: RegionPageProps): Promise<Metadata> {
   const { region } = await params;

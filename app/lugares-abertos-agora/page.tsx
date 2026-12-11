@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { places } from '@/data/places';
 import { PlaceCard } from '@/components/PlaceCard';
+import { canonicalAppUrl } from '@/lib/app-url';
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || 'https://www.noitedf.com.br';
+const appUrl = canonicalAppUrl();
 
 export const metadata: Metadata = {
   title: 'Lugares Abertos Agora no DF | Noite DF',

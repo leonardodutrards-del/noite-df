@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PlaceCard } from '@/components/PlaceCard';
 import { getPlacesByIntent, getRegionFromSlug, MIN_CONTENT_COUNT_FOR_SEO } from '@/lib/curated-routes';
+import { canonicalAppUrl } from '@/lib/app-url';
 
 interface IntentPageProps {
   params: Promise<{ location: string }>;
 }
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || 'https://www.noitedf.com.br';
+const appUrl = canonicalAppUrl();
 
 export async function generateStaticParams() {
   return [{ location: 'asa-sul' }, { location: 'brasilia' }];

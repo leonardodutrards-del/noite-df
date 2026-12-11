@@ -3,7 +3,6 @@ import { NextRequest } from 'next/server';
 import { authService } from '@/modules/auth/service';
 import { seedAuthTestUsers, TEST_USERS } from './auth-fixtures';
 import { establishmentRepository } from '@/infrastructure/repositories/in-memory-establishment-repository';
-import { paymentAdminService } from '@/modules/payments/service';
 import { POST as loginRoute } from '@/app/api/auth/login/route';
 import { POST as signupRoute } from '@/app/api/auth/signup/route';
 import { POST as logoutRoute } from '@/app/api/auth/logout/route';
@@ -37,7 +36,6 @@ describe('API Route Handlers — Autenticação e Proteção no Servidor', () =>
   beforeEach(() => {
     seedAuthTestUsers();
     establishmentRepository.reset();
-    paymentAdminService.resetToDefaults();
   });
 
   it('POST /api/auth/login retorna 200 e define cookie de sessão para login válido', async () => {
@@ -165,7 +163,7 @@ describe('API Route Handlers — Autenticação e Proteção no Servidor', () =>
     expect(patchRes.status).toBe(403);
   });
 
-  it('Rotas /api/admin/* retornam 403 para partner e 200 para admin', async () => {
+  it('Rotas /api/admin/* retornam 403 para partner e acesso de admin sem dados inventados', async () => {
     const { token: partnerToken } = await authService.login({ email: TEST_USERS.five.email, password: TEST_USERS.five.password });
     const { token: adminToken } = await authService.login({ email: TEST_USERS.admin.email, password: TEST_USERS.admin.password });
 
@@ -188,14 +186,18 @@ describe('API Route Handlers — Autenticação e Proteção no Servidor', () =>
     expect((await getAdminPaymentsRoute(partnerPayReq)).status).toBe(403);
 
     const adminPayReq = createJsonRequest('/api/admin/payments', 'GET', undefined, adminToken);
-    expect((await getAdminPaymentsRoute(adminPayReq)).status).toBe(200);
+    const adminPayRes = await getAdminPaymentsRoute(adminPayReq);
+    // Sem Supabase em teste: indisponível explícito, nunca pagamentos inventados.
+    expect(adminPayRes.status).toBe(503);
+    expect(await adminPayRes.json()).toMatchObject({ payments: [], source: 'unavailable' });
 
     // 4. Reembolsar pagamento
-    const partnerRefundReq = createJsonRequest('/api/admin/payments/sub_five_1/refund', 'POST', {}, partnerToken);
-    expect((await refundAdminPaymentRoute(partnerRefundReq, { params: Promise.resolve({ id: 'sub_five_1' }) })).status).toBe(403);
+    const partnerRefundReq = createJsonRequest('/api/admin/payments/qualquer-id/refund', 'POST', {}, partnerToken);
+    expect((await refundAdminPaymentRoute(partnerRefundReq, { params: Promise.resolve({ id: 'qualquer-id' }) })).status).toBe(403);
 
-    const adminRefundReq = createJsonRequest('/api/admin/payments/sub_five_1/refund', 'POST', { reason: 'Garantia' }, adminToken);
-    expect((await refundAdminPaymentRoute(adminRefundReq, { params: Promise.resolve({ id: 'sub_five_1' }) })).status).toBe(200);
+    const adminRefundReq = createJsonRequest('/api/admin/payments/qualquer-id/refund', 'POST', { reason: 'Garantia' }, adminToken);
+    // Sem persistência real, reembolso não finge sucesso.
+    expect((await refundAdminPaymentRoute(adminRefundReq, { params: Promise.resolve({ id: 'qualquer-id' }) })).status).toBe(503);
 
     // 5. Trilha de auditoria
     const partnerAudReq = createJsonRequest('/api/admin/audit-log', 'GET', undefined, partnerToken);
