@@ -14,6 +14,7 @@ import {
   hasRealValue,
   isConfirmedEvent,
 } from '@/lib/data-quality';
+import { canonicalAppUrl } from '@/lib/app-url';
 
 interface PlacePageProps {
   params: Promise<{ slug: string }>;
@@ -21,7 +22,7 @@ interface PlacePageProps {
 
 // Refresh dated programming so expired entries leave the public page.
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || 'https://www.noitedf.com.br';
+const appUrl = canonicalAppUrl();
 
 export const dynamic = 'force-dynamic';
 

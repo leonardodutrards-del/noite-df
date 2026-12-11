@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { establishmentService } from '@/modules/establishments/service';
 import { getSitemapCuratedUrls } from '@/lib/curated-routes';
+import { canonicalAppUrl } from '@/lib/app-url';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_APP_URL?.trim() || 'https://www.noitedf.com.br';
+  const base = canonicalAppUrl();
   const now = new Date();
   const places = await establishmentService.search({});
 

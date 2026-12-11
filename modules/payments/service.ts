@@ -4,51 +4,6 @@ import type { AuthUser } from '@/modules/auth/types';
 import type { SubscriptionAccount } from './types';
 import { mercadoPagoRefund } from '@/lib/mercado-pago';
 
-const DEFAULT_PAYMENTS: SubscriptionAccount[] = [
-  {
-    id: 'sub_five_1',
-    establishmentId: 'five-sport-bar',
-    establishmentName: 'Five Sport Bar',
-    planCode: 'pro',
-    provider: 'mercado_pago',
-    providerSubscriptionId: 'mp_sub_998182',
-    payerEmail: 'financeiro@fivebar.com.br',
-    status: 'active',
-    amountCents: 9990,
-    currentPeriodEnd: new Date(Date.now() + 25 * 24 * 60 * 60 * 1000).toISOString(),
-    createdAt: '2026-08-01T12:00:00.000Z',
-    updatedAt: '2026-08-01T12:00:00.000Z',
-  },
-  {
-    id: 'sub_pinella_1',
-    establishmentId: 'pinella',
-    establishmentName: 'Pinella',
-    planCode: 'premium',
-    provider: 'mercado_pago',
-    providerSubscriptionId: 'mp_sub_998183',
-    payerEmail: 'contato@pinella.com.br',
-    status: 'active',
-    amountCents: 24990,
-    currentPeriodEnd: new Date(Date.now() + 18 * 24 * 60 * 60 * 1000).toISOString(),
-    createdAt: '2026-08-05T15:30:00.000Z',
-    updatedAt: '2026-08-05T15:30:00.000Z',
-  },
-  {
-    id: 'sub_ticiana_1',
-    establishmentId: 'ticiana-werner-wine-bar',
-    establishmentName: 'Ticiana Werner Wine Bar',
-    planCode: 'enterprise',
-    provider: 'mercado_pago',
-    providerSubscriptionId: 'mp_sub_998184',
-    payerEmail: 'eventos@ticianawerner.com.br',
-    status: 'active',
-    amountCents: 150000,
-    currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
-    createdAt: '2026-08-10T09:15:00.000Z',
-    updatedAt: '2026-08-10T09:15:00.000Z',
-  },
-];
-
 function productionConfig() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, '');
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -89,111 +44,69 @@ async function supabasePaymentRequest(path: string, init: RequestInit = {}) {
   });
 }
 
+/**
+ * Admin de pagamentos sem fonte local de reserva: assinatura e reembolso
+ * só existem quando vêm do Supabase (e, no reembolso, do Mercado Pago).
+ * Sem persistência configurada, as operações falham explicitamente com
+ * PAYMENT_PERSISTENCE_NOT_CONFIGURED em vez de inventar dados ou sucesso.
+ */
 class PaymentAdminService {
-  private payments: Map<string, SubscriptionAccount> = new Map();
-
-  constructor() {
-    this.resetToDefaults();
-  }
-
-  public resetToDefaults(): void {
-    this.payments.clear();
-    for (const item of DEFAULT_PAYMENTS) {
-      this.payments.set(item.id, { ...item });
-    }
-  }
-
   async listAll(actor: AuthUser): Promise<SubscriptionAccount[]> {
     if (!isMasterAdminUser(actor)) {
       throw new Error('FORBIDDEN_ADMIN_REQUIRED');
     }
-    if (productionConfig()) {
-      const response = await supabasePaymentRequest(
-        'subscription_accounts?select=*&order=created_at.desc'
-      );
-      if (!response.ok) throw new Error('PAYMENT_LIST_FAILED');
-      const rows = (await response.json()) as Record<string, unknown>[];
-      return rows.map(rowToSubscription);
-    }
-    return Array.from(this.payments.values());
+    const response = await supabasePaymentRequest(
+      'subscription_accounts?select=*&order=created_at.desc'
+    );
+    if (!response.ok) throw new Error('PAYMENT_LIST_FAILED');
+    const rows = (await response.json()) as Record<string, unknown>[];
+    return rows.map(rowToSubscription);
   }
 
   async getById(paymentId: string, actor: AuthUser): Promise<SubscriptionAccount | null> {
     if (!isMasterAdminUser(actor)) {
       throw new Error('FORBIDDEN_ADMIN_REQUIRED');
     }
-    if (productionConfig()) {
-      const response = await supabasePaymentRequest(
-        `subscription_accounts?id=eq.${encodeURIComponent(paymentId)}&select=*`
-      );
-      if (!response.ok) throw new Error('PAYMENT_LOOKUP_FAILED');
-      const rows = (await response.json()) as Record<string, unknown>[];
-      return rows[0] ? rowToSubscription(rows[0]) : null;
-    }
-    const item = this.payments.get(paymentId);
-    return item ? { ...item } : null;
+    const response = await supabasePaymentRequest(
+      `subscription_accounts?id=eq.${encodeURIComponent(paymentId)}&select=*`
+    );
+    if (!response.ok) throw new Error('PAYMENT_LOOKUP_FAILED');
+    const rows = (await response.json()) as Record<string, unknown>[];
+    return rows[0] ? rowToSubscription(rows[0]) : null;
   }
 
   async refund(paymentId: string, reason: string, actor: AuthUser): Promise<SubscriptionAccount> {
     if (!isMasterAdminUser(actor)) throw new Error('FORBIDDEN_ADMIN_REQUIRED');
+    if (!productionConfig()) throw new Error('PAYMENT_PERSISTENCE_NOT_CONFIGURED');
 
-    if (productionConfig()) {
-      const payment = await this.getById(paymentId, actor);
-      if (!payment) throw new Error('PAYMENT_NOT_FOUND');
-      if (payment.status === 'refunded') throw new Error('PAYMENT_ALREADY_REFUNDED');
-      if (!payment.providerPaymentId) throw new Error('PROVIDER_PAYMENT_ID_MISSING');
-
-      await mercadoPagoRefund(
-        payment.providerPaymentId,
-        `noite-df-refund-${payment.id}`
-      );
-
-      const now = new Date().toISOString();
-      const response = await supabasePaymentRequest(
-        `subscription_accounts?id=eq.${encodeURIComponent(payment.id)}`,
-        {
-          method: 'PATCH',
-          headers: { Prefer: 'return=representation' },
-          body: JSON.stringify({
-            status: 'refunded',
-            refunded_at: now,
-            refund_reason: reason || 'Reembolso autorizado pelo Administrador Master.',
-            updated_at: now,
-          }),
-        }
-      );
-      if (!response.ok) throw new Error('PAYMENT_REFUND_PERSIST_FAILED');
-      const rows = (await response.json()) as Record<string, unknown>[];
-      const updated = rowToSubscription(rows[0]);
-
-      await authService.logAudit({
-        actorId: actor.id,
-        actorEmail: actor.email,
-        actorRole: actor.role,
-        action: 'refund_payment',
-        entityType: 'payment',
-        entityId: paymentId,
-        beforeData: payment as unknown as Record<string, unknown>,
-        afterData: updated as unknown as Record<string, unknown>,
-        details: { reason: updated.refundReason, providerPaymentId: payment.providerPaymentId },
-      });
-      return updated;
-    }
-
-    const payment = this.payments.get(paymentId);
+    const payment = await this.getById(paymentId, actor);
     if (!payment) throw new Error('PAYMENT_NOT_FOUND');
     if (payment.status === 'refunded') throw new Error('PAYMENT_ALREADY_REFUNDED');
+    if (!payment.providerPaymentId) throw new Error('PROVIDER_PAYMENT_ID_MISSING');
 
-    const before = { ...payment };
+    await mercadoPagoRefund(
+      payment.providerPaymentId,
+      `noite-df-refund-${payment.id}`
+    );
+
     const now = new Date().toISOString();
-    const updated: SubscriptionAccount = {
-      ...payment,
-      status: 'refunded',
-      refundedAt: now,
-      refundReason: reason || 'Reembolso autorizado pelo Administrador Master.',
-      updatedAt: now,
-    };
-    this.payments.set(paymentId, updated);
+    const response = await supabasePaymentRequest(
+      `subscription_accounts?id=eq.${encodeURIComponent(payment.id)}`,
+      {
+        method: 'PATCH',
+        headers: { Prefer: 'return=representation' },
+        body: JSON.stringify({
+          status: 'refunded',
+          refunded_at: now,
+          refund_reason: reason || 'Reembolso autorizado pelo Administrador Master.',
+          updated_at: now,
+        }),
+      }
+    );
+    if (!response.ok) throw new Error('PAYMENT_REFUND_PERSIST_FAILED');
+    const rows = (await response.json()) as Record<string, unknown>[];
+    const updated = rowToSubscription(rows[0]);
+
     await authService.logAudit({
       actorId: actor.id,
       actorEmail: actor.email,
@@ -201,16 +114,12 @@ class PaymentAdminService {
       action: 'refund_payment',
       entityType: 'payment',
       entityId: paymentId,
-      beforeData: before as unknown as Record<string, unknown>,
+      beforeData: payment as unknown as Record<string, unknown>,
       afterData: updated as unknown as Record<string, unknown>,
-      details: {
-        reason: updated.refundReason,
-        amountCents: updated.amountCents,
-        establishmentId: updated.establishmentId,
-        establishmentName: updated.establishmentName,
-      },
+      details: { reason: updated.refundReason, providerPaymentId: payment.providerPaymentId },
     });
     return updated;
-  }}
+  }
+}
 
 export const paymentAdminService = new PaymentAdminService();

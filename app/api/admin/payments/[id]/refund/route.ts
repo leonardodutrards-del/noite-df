@@ -24,6 +24,12 @@ export async function POST(request: NextRequest, context: RouteContext) {
     if (msg.startsWith('FORBIDDEN')) {
       return NextResponse.json({ error: 'Acesso restrito a administradores master.' }, { status: 403 });
     }
+    if (msg === 'PAYMENT_PERSISTENCE_NOT_CONFIGURED') {
+      return NextResponse.json(
+        { error: 'Persistência de pagamentos não configurada; reembolso não foi processado.' },
+        { status: 503 }
+      );
+    }
     return NextResponse.json({ error: msg }, { status: 400 });
   }
 }

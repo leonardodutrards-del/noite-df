@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
+import { canonicalAppUrl } from '@/lib/app-url';
 export default function robots(): MetadataRoute.Robots {
-  const base = process.env.NEXT_PUBLIC_APP_URL?.trim() || 'https://www.noitedf.com.br';
+  const base = canonicalAppUrl();
   return { rules: { userAgent: '*', allow: '/', disallow: ['/admin/', '/parceiro/'] }, sitemap: `${base}/sitemap.xml` };
 }

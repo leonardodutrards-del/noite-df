@@ -15,11 +15,13 @@ export async function checkAuthRateLimit(args: {
   email: string;
   limit?: number;
   windowSeconds?: number;
+  /** Separa o balde por fluxo (ex.: 'password-reset') sem mudar as chaves legadas sem escopo. */
+  scope?: string;
 }): Promise<boolean> {
   const cfg = config();
   if (!cfg || process.env.NODE_ENV === 'test') return true;
 
-  const keyHash = hashKey(`${args.ip.toLowerCase()}|${args.email.trim().toLowerCase()}`);
+  const keyHash = hashKey(`${args.scope ? `${args.scope}|` : ''}${args.ip.toLowerCase()}|${args.email.trim().toLowerCase()}`);
   const response = await fetch(`${cfg.url}/rest/v1/rpc/security_check_rate_limit`, {
     method: 'POST',
     headers: {

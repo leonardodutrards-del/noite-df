@@ -7,9 +7,10 @@ import { getTodayEvents } from '@/lib/today-agenda';
 import { getWeeklyAgenda } from '@/lib/weekly-agenda';
 import { establishmentService } from '@/modules/establishments/service';
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || 'https://www.noitedf.com.br';
+const appUrl = canonicalAppUrl();
 
 export const dynamic = 'force-dynamic';
+import { canonicalAppUrl } from '@/lib/app-url';
 
 export const metadata: Metadata = {
   title: 'Sobradinho hoje — bares, restaurantes e agenda | Noite DF',

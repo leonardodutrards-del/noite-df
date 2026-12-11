@@ -14,7 +14,6 @@ describe('Autorização e Isolamento de Estabelecimentos', () => {
   beforeEach(async () => {
     seedAuthTestUsers();
     establishmentRepository.reset();
-    paymentAdminService.resetToDefaults();
 
     const masterRes = await authService.login({ email: TEST_USERS.admin.email, password: TEST_USERS.admin.password });
     masterAdmin = masterRes.user;
@@ -91,7 +90,7 @@ describe('Autorização e Isolamento de Estabelecimentos', () => {
 
     // Tentar emitir reembolso
     await expect(
-      paymentAdminService.refund('sub_pinella_1', 'Fraude', partnerFive)
+      paymentAdminService.refund('qualquer-id', 'Fraude', partnerFive)
     ).rejects.toThrow('FORBIDDEN_ADMIN_REQUIRED');
   });
 
@@ -123,27 +122,18 @@ describe('Autorização e Isolamento de Estabelecimentos', () => {
     expect(unblocked.publicationStatus).toBe('published');
   });
 
-  it('admin visualiza pagamentos e executa reembolsos com auditoria', async () => {
-    const payments = await paymentAdminService.listAll(masterAdmin);
-    expect(payments.length).toBeGreaterThanOrEqual(3);
-
-    const targetPayment = payments[0];
-    const refunded = await paymentAdminService.refund(
-      targetPayment.id,
-      'Cliente solicitou cancelamento no período de garantia',
-      masterAdmin
+  it('admin não recebe pagamentos inventados nem reembolso falso sem persistência real', async () => {
+    // Em teste não há Supabase configurado: nada de DEFAULT_PAYMENTS nem
+    // reembolso em memória fingindo sucesso.
+    await expect(paymentAdminService.listAll(masterAdmin)).rejects.toThrow(
+      'PAYMENT_PERSISTENCE_NOT_CONFIGURED'
     );
+    await expect(
+      paymentAdminService.refund('qualquer-id', 'Garantia', masterAdmin)
+    ).rejects.toThrow('PAYMENT_PERSISTENCE_NOT_CONFIGURED');
 
-    expect(refunded.status).toBe('refunded');
-    expect(refunded.refundedAt).toBeDefined();
-    expect(refunded.refundReason).toBe('Cliente solicitou cancelamento no período de garantia');
-
-    // Auditoria gerada
     const auditLogs = await authService.getAuditLogs();
-    const refundLog = auditLogs.find((l) => l.action === 'refund_payment');
-    expect(refundLog).toBeDefined();
-    expect(refundLog?.actorEmail).toBe(TEST_USERS.admin.email);
-    expect(refundLog?.entityId).toBe(targetPayment.id);
+    expect(auditLogs.find((l) => l.action === 'refund_payment')).toBeUndefined();
   });
   it('partner não pode alterar campos administrativos nem assumir a propriedade do local', async () => {
     const before = await establishmentService.getById('five-sport-bar', partnerFive);

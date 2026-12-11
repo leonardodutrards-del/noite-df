@@ -2,14 +2,12 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { authService } from '@/modules/auth/service';
 import { seedAuthTestUsers, TEST_USERS } from './auth-fixtures';
 import { establishmentService } from '@/modules/establishments/service';
-import { paymentAdminService } from '@/modules/payments/service';
 import { establishmentRepository } from '@/infrastructure/repositories/in-memory-establishment-repository';
 
 describe('Auditoria e Rastreabilidade de Ações', () => {
   beforeEach(() => {
     seedAuthTestUsers();
     establishmentRepository.reset();
-    paymentAdminService.resetToDefaults();
   });
 
   it('registra trilha de auditoria completa na criação de conta, login e logout', async () => {
